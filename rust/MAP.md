@@ -11,4 +11,6 @@
 - [x] Interactive REPL chat mode (`dsh-cli repl`) with `$events/result` approval/question prompts (`--auto-approve`)
 - [x] Workspace, credential, upload (`chat --file`), and local `media` (`parse-header`, `check-ip`) commands
 - [x] End-to-end HTTP + WebSocket mock-server integration tests (`crates/dsh-client/tests/e2e_mock.rs`)
-- [ ] `dsh-remote` encrypted tunnel carrier (`packages/dsh_remote` inspection & CLI docs)
+- [x] `packages/dsh_remote` protocol architecture audited and documented in [README.md](README.md) (encrypted `Noise_IK` + Relay/WebRTC crate deferred as optional future extension)
+
+See [README.md](README.md) for build, quick-start, and full command reference.
