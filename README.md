@@ -93,6 +93,16 @@ The multi-hop encrypted remote relay/WebRTC transport in `packages/dsh_remote` l
 
 Because SSH port-forwarding or direct `dsh web` URLs already cover remote CLI access cleanly, `dsh_remote` is intentionally not bundled into `dsh-cli` yet; if needed later, protocol reference sources and test vectors are preserved on the `main` branch under `packages/dsh_remote/test/fixtures/`.
 
+## CI & Release
+
+- **Continuous Integration** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)): runs `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, cross-OS `cargo test --workspace` (Linux / macOS / Windows), and a release build smoke test on `rust` branch pushes/PRs.
+- **Release Pipeline** ([`.github/workflows/release.yml`](.github/workflows/release.yml)): triggered by `v*` tags (matching `Cargo.toml` `version`) or `workflow_dispatch`; builds binaries for `x86_64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `aarch64-apple-darwin`, `x86_64-apple-darwin`, and `x86_64-pc-windows-msvc`, generates `SHA256SUMS.txt`, and publishes the GitHub Release via `gh release create`:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
 ## License
 
 See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

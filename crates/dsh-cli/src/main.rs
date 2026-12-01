@@ -10,6 +10,7 @@ use tokio::io::{AsyncBufReadExt, BufReader};
 #[derive(Parser)]
 #[command(
     name = "dsh-cli",
+    version,
     about = "Pure Rust CLI for DeepSeek Harness (dsh-Go)"
 )]
 struct Cli {
