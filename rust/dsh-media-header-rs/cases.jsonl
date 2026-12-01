@@ -1,0 +1,46 @@
+{"fn":"parseGenerationMessage","args":[[]],"error":"生成消息格式无效。"}
+{"fn":"parseGenerationMessage","args":[true],"error":"生成消息格式无效。"}
+{"fn":"parseGenerationMessage","args":[{"a":{"b":"c"}}],"error":"生成消息格式无效。"}
+{"fn":"parseGenerationMessage","args":["x"],"ok":null}
+{"fn":"parseGenerationMessage","args":[{"a":"b"}],"error":"生成消息格式无效。"}
+{"fn":"parseGenerationMessage","args":[null],"error":"生成消息格式无效。"}
+{"fn":"parseGenerationMessage","args":[{}],"error":"生成消息格式无效。"}
+{"fn":"parseGenerationMessage","args":[["a",1]],"error":"生成消息格式无效。"}
+{"fn":"parseGenerationMessage","args":[0],"error":"生成消息格式无效。"}
+{"fn":"parseGenerationMessage","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"生成消息格式无效。"}
+{"fn":"parseGenerationMessage","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"生成消息格式无效。"}
+{"fn":"parseGenerationMessage","args":[[3,1,2]],"error":"生成消息格式无效。"}
+{"fn":"formatGenerationMessage","args":[0],"error":"生成消息格式无效。"}
+{"fn":"formatGenerationMessage","args":[true],"error":"生成消息格式无效。"}
+{"fn":"formatGenerationMessage","args":[{}],"error":"生成消息格式无效。"}
+{"fn":"formatGenerationMessage","args":[{"a":{"b":"c"}}],"error":"生成消息格式无效。"}
+{"fn":"formatGenerationMessage","args":["x"],"error":"生成消息格式无效。"}
+{"fn":"formatGenerationMessage","args":[[]],"error":"生成消息格式无效。"}
+{"fn":"formatGenerationMessage","args":[["a",1]],"error":"生成消息格式无效。"}
+{"fn":"formatGenerationMessage","args":[{"a":"b"}],"error":"生成消息格式无效。"}
+{"fn":"formatGenerationMessage","args":[null],"error":"生成消息格式无效。"}
+{"fn":"formatGenerationMessage","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"生成消息格式无效。"}
+{"fn":"formatGenerationMessage","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"生成消息格式无效。"}
+{"fn":"formatGenerationMessage","args":[[3,1,2]],"error":"生成消息格式无效。"}
+{"fn":"parseGenerationMessage","args":["〔生成图像〕\na whale"],"ok":{"kind":"image","prompt":"a whale"}}
+{"fn":"parseGenerationMessage","args":["〔生成图像 · 16:9 · 2 张 · 质量=high · Flux〈fal/flux-pro/v1.1〉〕\na cute whale"],"ok":{"kind":"image","prompt":"a cute whale","aspect":"16:9","n":2,"quality":"high","model":{"label":"Flux","serviceId":"fal","id":"flux-pro/v1.1"}}}
+{"fn":"parseGenerationMessage","args":["〔生成视频 · 9:16 · 10 秒 · 1080p · Sora〈openai/sora-2〉〕\nocean waves"],"ok":{"kind":"video","prompt":"ocean waves","aspect":"9:16","seconds":10,"quality":"1080p","model":{"label":"Sora","serviceId":"openai","id":"sora-2"}}}
+{"fn":"parseGenerationMessage","args":["〔生成图像〕"],"error":"请在生成参数头下一行填写描述。"}
+{"fn":"parseGenerationMessage","args":["〔生成图像〕\n   "],"error":"请在生成参数头下一行填写描述。"}
+{"fn":"parseGenerationMessage","args":["〔生成图像 · 1:1〕\n"],"error":"请在生成参数头下一行填写描述。"}
+{"fn":"parseGenerationMessage","args":["〔生成图像 · 1:1"],"error":"请在生成参数头下一行填写描述。"}
+{"fn":"parseGenerationMessage","args":["〔生成图像 · 2 张 · 1:1〕\nhi"],"error":"生成参数的顺序或数量无效。"}
+{"fn":"parseGenerationMessage","args":["〔生成图像 · 0:1〕\nhi"],"error":"图像比例格式无效。"}
+{"fn":"parseGenerationMessage","args":["〔生成图像 · 5 张〕\nhi"],"error":"一次可生成 1 到 4 张图片。"}
+{"fn":"parseGenerationMessage","args":["〔生成视频 · 61 秒〕\nhi"],"error":"视频时长须为 1 到 60 的整数秒。"}
+{"fn":"parseGenerationMessage","args":["〔生成图像 · 质量=bad!〕\nhi"],"error":"生成质量参数格式无效。"}
+{"fn":"parseGenerationMessage","args":["〔生成图像 · BadModel〈UPPER/id〉〕\nhi"],"error":"模型名称或选择标记无效。"}
+{"fn":"formatGenerationMessage","args":[{"kind":"image","prompt":"a whale","aspect":"16:9","n":2,"quality":"high","model":{"label":"Flux","serviceId":"fal","id":"flux-pro/v1.1"}}],"ok":"〔生成图像 · 16:9 · 2 张 · 质量=high · Flux〈fal/flux-pro/v1.1〉〕\na whale"}
+{"fn":"formatGenerationMessage","args":[{"kind":"video","prompt":"waves","aspect":"9:16","seconds":10,"quality":"1080p"}],"ok":"〔生成视频 · 9:16 · 10 秒 · 1080p〕\nwaves"}
+{"fn":"formatGenerationMessage","args":[{"kind":"image","prompt":"hi","seconds":5}],"error":"生成参数的顺序或数量无效。"}
+{"fn":"formatGenerationMessage","args":[{"kind":"image","prompt":"hi","aspect":"0:1"}],"error":"图像比例格式无效。"}
+{"fn":"formatGenerationMessage","args":[{"kind":"image","prompt":"hi","n":5}],"error":"一次可生成 1 到 4 张图片。"}
+{"fn":"formatGenerationMessage","args":[{"kind":"video","prompt":"hi","seconds":61}],"error":"视频时长须为 1 到 60 的整数秒。"}
+{"fn":"formatGenerationMessage","args":[{"kind":"image","prompt":"hi","quality":"bad!"}],"error":"生成质量参数格式无效。"}
+{"fn":"formatGenerationMessage","args":[{"kind":"image","prompt":"hi","model":{"label":"Flux","serviceId":"BAD","id":"x"}}],"error":"模型名称或选择标记无效。"}
+{"fn":"formatGenerationMessage","args":[{"kind":"image","prompt":"   "}],"error":"请在生成参数头下一行填写描述。"}

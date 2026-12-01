@@ -1,0 +1,43 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/home/ezhang/.gemini/antigravity/scratch/dsh-Go",
+  "unit": "runtime/media/dsh-media/src/generated-digests.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "dsh-media-digests-rs",
+  "exports": [
+    {
+      "name": "queryGeneratedDigest",
+      "file": "runtime/media/dsh-media/src/generated-digests.js",
+      "line": 12,
+      "params": [
+        {
+          "name": "index",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg1",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "verifyGeneratedDigest",
+      "file": "runtime/media/dsh-media/src/generated-digests.js",
+      "line": 35,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    }
+  ]
+}

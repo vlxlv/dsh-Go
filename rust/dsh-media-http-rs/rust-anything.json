@@ -1,0 +1,43 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/home/ezhang/.gemini/antigravity/scratch/dsh-Go",
+  "unit": "runtime/media/dsh-media/src/http.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "dsh-media-http-rs",
+  "exports": [
+    {
+      "name": "isPublicAddress",
+      "file": "runtime/media/dsh-media/src/http.js",
+      "line": 29,
+      "params": [
+        {
+          "name": "address",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "parseMediaUrl",
+      "file": "runtime/media/dsh-media/src/http.js",
+      "line": 41,
+      "reason": "returns WHATWG URL instance"
+    },
+    {
+      "name": "createHttpTransport",
+      "file": "runtime/media/dsh-media/src/http.js",
+      "line": 197,
+      "reason": "returns async closure"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{"fn":"fail","args":["approval_required"]}
+{"fn":"fail","args":["budget_exceeded"]}
+{"fn":"fail","args":["unknown_code"]}
+{"fn":"checkAbort","args":[null]}
+{"fn":"checkAbort","args":[{"aborted":false}]}
+{"fn":"checkAbort","args":[{"aborted":true}]}
+{"fn":"checkAbort","args":[{"aborted":true,"reason":{"name":"TimeoutError"}}]}

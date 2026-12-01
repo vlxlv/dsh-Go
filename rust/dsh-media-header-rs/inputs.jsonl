@@ -1,0 +1,22 @@
+{"fn":"parseGenerationMessage","args":["〔生成图像〕\na whale"]}
+{"fn":"parseGenerationMessage","args":["〔生成图像 · 16:9 · 2 张 · 质量=high · Flux〈fal/flux-pro/v1.1〉〕\na cute whale"]}
+{"fn":"parseGenerationMessage","args":["〔生成视频 · 9:16 · 10 秒 · 1080p · Sora〈openai/sora-2〉〕\nocean waves"]}
+{"fn":"parseGenerationMessage","args":["〔生成图像〕"]}
+{"fn":"parseGenerationMessage","args":["〔生成图像〕\n   "]}
+{"fn":"parseGenerationMessage","args":["〔生成图像 · 1:1〕\n"]}
+{"fn":"parseGenerationMessage","args":["〔生成图像 · 1:1"]}
+{"fn":"parseGenerationMessage","args":["〔生成图像 · 2 张 · 1:1〕\nhi"]}
+{"fn":"parseGenerationMessage","args":["〔生成图像 · 0:1〕\nhi"]}
+{"fn":"parseGenerationMessage","args":["〔生成图像 · 5 张〕\nhi"]}
+{"fn":"parseGenerationMessage","args":["〔生成视频 · 61 秒〕\nhi"]}
+{"fn":"parseGenerationMessage","args":["〔生成图像 · 质量=bad!〕\nhi"]}
+{"fn":"parseGenerationMessage","args":["〔生成图像 · BadModel〈UPPER/id〉〕\nhi"]}
+{"fn":"formatGenerationMessage","args":[{"kind":"image","prompt":"a whale","aspect":"16:9","n":2,"quality":"high","model":{"label":"Flux","serviceId":"fal","id":"flux-pro/v1.1"}}]}
+{"fn":"formatGenerationMessage","args":[{"kind":"video","prompt":"waves","aspect":"9:16","seconds":10,"quality":"1080p"}]}
+{"fn":"formatGenerationMessage","args":[{"kind":"image","prompt":"hi","seconds":5}]}
+{"fn":"formatGenerationMessage","args":[{"kind":"image","prompt":"hi","aspect":"0:1"}]}
+{"fn":"formatGenerationMessage","args":[{"kind":"image","prompt":"hi","n":5}]}
+{"fn":"formatGenerationMessage","args":[{"kind":"video","prompt":"hi","seconds":61}]}
+{"fn":"formatGenerationMessage","args":[{"kind":"image","prompt":"hi","quality":"bad!"}]}
+{"fn":"formatGenerationMessage","args":[{"kind":"image","prompt":"hi","model":{"label":"Flux","serviceId":"BAD","id":"x"}}]}
+{"fn":"formatGenerationMessage","args":[{"kind":"image","prompt":"   "}]}

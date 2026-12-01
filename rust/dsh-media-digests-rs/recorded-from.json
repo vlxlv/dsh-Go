@@ -1,0 +1,19 @@
+{
+  "unit": "runtime/media/dsh-media/src/generated-digests.js",
+  "files": 1,
+  "fingerprint": "d95559c02c6c3588",
+  "cases": 107,
+  "cases_hash": "6c50c080849a4864",
+  "coverage": {
+    "lines": 37,
+    "reached": 32,
+    "files": [
+      {
+        "file": "runtime/media/dsh-media/src/generated-digests.js",
+        "lines": 37,
+        "reached": 32,
+        "missed": "36-40"
+      }
+    ]
+  }
+}

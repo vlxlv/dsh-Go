@@ -1,0 +1,55 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/home/ezhang/.gemini/antigravity/scratch/dsh-Go",
+  "unit": "runtime/media/dsh-media/src/header.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "dsh-media-header-rs",
+  "exports": [
+    {
+      "name": "parseGenerationMessage",
+      "file": "runtime/media/dsh-media/src/header.js",
+      "line": 55,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formatGenerationMessage",
+      "file": "runtime/media/dsh-media/src/header.js",
+      "line": 107,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "GenerationHeaderError",
+      "file": "runtime/media/dsh-media/src/header.js",
+      "line": 19,
+      "reason": "class: extends another class"
+    }
+  ]
+}

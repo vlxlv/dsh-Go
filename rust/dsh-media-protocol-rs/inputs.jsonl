@@ -1,0 +1,22 @@
+{"fn":"buildProviderCreate","args":["ark-image",{"model":"doubao-seedream-5-0-lite-260128","prompt":"a whale","n":1,"size":"2048x2048","responseFormat":"url"}]}
+{"fn":"buildProviderCreate","args":["ali-qwen-image",{"model":"qwen-image-3.0","prompt":"a whale","n":1,"size":"1024x1024"}]}
+{"fn":"buildProviderCreate","args":["ali-wan-image",{"model":"wan2.7-image","prompt":"a whale","n":1,"size":"2048x2048"}]}
+{"fn":"buildProviderCreate","args":["ark-video",{"model":"doubao-seedance-2-5-260628","prompt":"waves","duration":5,"resolution":"720p","ratio":"16:9","generateAudio":true}]}
+{"fn":"buildProviderCreate","args":["ali-video",{"model":"wan2.7-t2v-2026-06-12","prompt":"waves","duration":5,"resolution":"720p","ratio":"16:9","promptExtend":false}]}
+{"fn":"buildProviderCreate","args":["ark-image",{"model":"wrong","prompt":"a whale","n":1,"size":"2048x2048","responseFormat":"url"}]}
+{"fn":"buildProviderQuery","args":["ark-video","task_123"]}
+{"fn":"buildProviderQuery","args":["ali-video","task_123"]}
+{"fn":"buildProviderQuery","args":["ark-image","task_123"]}
+{"fn":"buildProviderQuery","args":["ark-video","bad id!"]}
+{"fn":"normalizeProviderImage","args":["ark-image",{"data":[{"url":"https://example.com/a.png"}]}]}
+{"fn":"normalizeProviderImage","args":["ark-image",{"data":[{"b64_json":"AQID"}]}]}
+{"fn":"normalizeProviderImage","args":["ali-wan-image",{"output":{"choices":[{"message":{"content":[{"image":"https://example.com/a.png"}]}}]}}]}
+{"fn":"normalizeProviderImage","args":["ark-image",{"error":"bad"}]}
+{"fn":"normalizeProviderImage","args":["ark-image",{"data":[{"url":"http://127.0.0.1/a.png"}]}]}
+{"fn":"normalizeProviderCreated","args":["ark-video",{"id":"task_123"}]}
+{"fn":"normalizeProviderCreated","args":["ali-video",{"output":{"task_id":"task_123","task_status":"PENDING"}}]}
+{"fn":"normalizeProviderCreated","args":["ali-video",{"output":{"task_id":"task_123","task_status":"BAD"}}]}
+{"fn":"normalizeProviderTask","args":["ark-video","task_123",{"id":"task_123","status":"succeeded","content":{"video_url":"https://example.com/v.mp4"}}]}
+{"fn":"normalizeProviderTask","args":["ark-video","task_123",{"id":"task_123","status":"running"}]}
+{"fn":"normalizeProviderTask","args":["ali-video","task_123",{"output":{"task_id":"task_123","task_status":"SUCCEEDED","video_url":"https://example.com/v.mp4"}}]}
+{"fn":"normalizeProviderTask","args":["ali-video","task_123",{"output":{"task_id":"other","task_status":"RUNNING"}}]}
