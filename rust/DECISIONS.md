@@ -7,7 +7,7 @@ Decision: Rewrite the entire application into a pure Rust Cargo workspace. Use `
 Consequences: TS/JS units get automated characterization tests and gate verification; Dart layers are rewritten against protocol specs and unit tests.
 
 ## ADR-002: Target architecture & UI framework
-Status: accepted (2026-12-01)
+Status: superseded by ADR-007 (2026-12-01)
 Context: The original app targets mobile (Android/iOS/HarmonyOS) and desktop/web via Flutter + local/remote engine runtimes.
 Decision: Structure the Rust port as a Cargo workspace: pure Rust core libraries (`dsh-media`, `dsh-bridge`, `dsh-client`, `dsh-remote`) + CLI/Daemon entry points + cross-platform Rust UI (Dioxus or Tauri) layered on top of the core libraries.
 Consequences: Core logic and services can be built, tested, and verified headless before/independently of UI integration.
@@ -35,3 +35,9 @@ Status: accepted (2026-12-01)
 Context: Whole-app migration spans multiple waves and sessions.
 Decision: Pause and report after each wave (or major milestone) with `gate` / `diff` / `replay` results and wait for user go-ahead before starting the next wave.
 Consequences: Clear progress visibility and controlled scope per wave.
+
+## ADR-007: CLI-only target (supersedes ADR-002)
+Status: accepted (2026-12-01)
+Context: User requested to convert the project strictly into a CLI (`我只想改造为cli`).
+Decision: Build a standalone Rust Cargo workspace (`rust/Cargo.toml`) with pure Rust core crates (`dsh-client`, `dsh-bridge`, `dsh-media`, etc.) and a `clap`-based CLI binary (`dsh-cli`). Drop GUI/mobile UI (Flutter/Dioxus/Tauri) and web/workshop-only modules.
+Consequences: Focuses all remaining work on headless CLI commands (chat/session management, engine bridge, remote connection, media header/protocol helpers).

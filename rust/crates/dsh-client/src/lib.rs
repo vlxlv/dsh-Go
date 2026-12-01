@@ -1,0 +1,387 @@
+//! Pure Rust client for the DeepSeek Harness (`dsh web`) HTTP/RPC API.
+
+use reqwest::redirect::Policy;
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+use std::path::{Path, PathBuf};
+use thiserror::Error;
+use url::Url;
+use uuid::Uuid;
+
+#[derive(Debug, Error)]
+pub enum DshError {
+    #[error("invalid launch URL or missing ?token= parameter")]
+    InvalidLaunchUrl,
+    #[error("invalid Remote endpoint: {0}")]
+    InvalidEndpoint(String),
+    #[error("not authenticated; run `dsh-cli login <launch-url>` first")]
+    NotAuthenticated,
+    #[error("HTTP {status} from {endpoint}: {message}")]
+    HttpStatus {
+        status: u16,
+        endpoint: String,
+        message: String,
+    },
+    #[error("protocol error: {0}")]
+    Protocol(String),
+    #[error("remote error ({code}): {message}")]
+    Remote {
+        code: String,
+        message: String,
+        details: Option<Value>,
+    },
+    #[error("transport error: {0}")]
+    Transport(#[from] reqwest::Error),
+    #[error("I/O error: {0}")]
+    Io(#[from] std::io::Error),
+    #[error("JSON error: {0}")]
+    Json(#[from] serde_json::Error),
+}
+
+pub type Result<T> = std::result::Result<T, DshError>;
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DshLaunchUrl {
+    pub base_url: String,
+    pub token: String,
+}
+
+impl DshLaunchUrl {
+    /// Parses a `dsh web: http://127.0.0.1:3080/?token=...` line or a bare URL.
+    pub fn parse(text: &str) -> Result<Self> {
+        let candidate = text
+            .split_whitespace()
+            .find(|part| part.starts_with("http://") || part.starts_with("https://"))
+            .ok_or(DshError::InvalidLaunchUrl)?;
+        let mut parsed = Url::parse(candidate).map_err(|_| DshError::InvalidLaunchUrl)?;
+        let token = parsed
+            .query_pairs()
+            .find(|(k, _)| k == "token")
+            .map(|(_, v)| v.into_owned())
+            .filter(|t| !t.is_empty())
+            .ok_or(DshError::InvalidLaunchUrl)?;
+        parsed.set_query(None);
+        parsed.set_fragment(None);
+        let base_url = parsed.as_str().trim_end_matches('/').to_string();
+        Ok(Self { base_url, token })
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AuthSession {
+    pub base_url: String,
+    pub cookie_name: String,
+    pub cookie_value: String,
+    pub authority: String,
+}
+
+impl AuthSession {
+    pub fn cookie_header(&self) -> String {
+        format!("{}={}", self.cookie_name, self.cookie_value)
+    }
+
+    pub fn default_path() -> Option<PathBuf> {
+        if let Ok(xdg) = std::env::var("XDG_CONFIG_HOME")
+            && !xdg.is_empty()
+        {
+            return Some(PathBuf::from(xdg).join("dsh-cli").join("auth.json"));
+        }
+        std::env::var("HOME")
+            .ok()
+            .filter(|h| !h.is_empty())
+            .map(|h| {
+                PathBuf::from(h)
+                    .join(".config")
+                    .join("dsh-cli")
+                    .join("auth.json")
+            })
+    }
+
+    pub fn save_to(&self, path: &Path) -> Result<()> {
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent)?;
+        }
+        let body = serde_json::to_string_pretty(self)?;
+        std::fs::write(path, body)?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let _ = std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600));
+        }
+        Ok(())
+    }
+
+    pub fn load_from(path: &Path) -> Result<Self> {
+        let raw = std::fs::read_to_string(path).map_err(|e| {
+            if e.kind() == std::io::ErrorKind::NotFound {
+                DshError::NotAuthenticated
+            } else {
+                DshError::Io(e)
+            }
+        })?;
+        Ok(serde_json::from_str(&raw)?)
+    }
+}
+
+pub fn check_remote_endpoint(endpoint: &str) -> Result<()> {
+    let segments: Vec<&str> = endpoint.split('/').collect();
+    let valid = !segments.is_empty()
+        && segments.iter().all(|s| {
+            !s.is_empty()
+                && *s != "."
+                && *s != ".."
+                && s.bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'$' | b'.' | b'-'))
+        });
+    if !valid {
+        return Err(DshError::InvalidEndpoint(endpoint.to_string()));
+    }
+    Ok(())
+}
+
+#[derive(Debug, Clone)]
+pub struct DshClient {
+    http: reqwest::Client,
+    session: AuthSession,
+}
+
+impl DshClient {
+    pub fn new(session: AuthSession) -> Result<Self> {
+        let http = reqwest::Client::builder()
+            .redirect(Policy::none())
+            .build()?;
+        Ok(Self { http, session })
+    }
+
+    pub fn session(&self) -> &AuthSession {
+        &self.session
+    }
+
+    /// Exchanges a `dsh web` launch URL (`/?token=...`) for a `dsh-auth-*` cookie.
+    pub async fn login(launch: &DshLaunchUrl) -> Result<Self> {
+        let http = reqwest::Client::builder()
+            .redirect(Policy::none())
+            .build()?;
+        let mut login_url = Url::parse(&launch.base_url).map_err(|_| DshError::InvalidLaunchUrl)?;
+        login_url
+            .query_pairs_mut()
+            .append_pair("token", &launch.token);
+        let authority = match login_url.port() {
+            Some(p) => format!("{}:{p}", login_url.host_str().unwrap_or("")),
+            None => login_url.host_str().unwrap_or("").to_string(),
+        };
+
+        let resp = http.get(login_url).send().await?;
+        let status = resp.status().as_u16();
+        if !(200..400).contains(&status) {
+            let body = resp.text().await.unwrap_or_default();
+            return Err(DshError::HttpStatus {
+                status,
+                endpoint: "login".into(),
+                message: body,
+            });
+        }
+
+        let cookie = resp
+            .headers()
+            .get_all(reqwest::header::SET_COOKIE)
+            .iter()
+            .filter_map(|v| v.to_str().ok())
+            .filter_map(|raw| {
+                let nv = raw.split(';').next()?.trim();
+                let (name, value) = nv.split_once('=')?;
+                name.starts_with("dsh-auth-")
+                    .then(|| (name.to_string(), value.to_string()))
+            })
+            .next()
+            .ok_or_else(|| {
+                DshError::Protocol("login response did not set a dsh-auth-* cookie".into())
+            })?;
+
+        Ok(Self {
+            http,
+            session: AuthSession {
+                base_url: launch.base_url.clone(),
+                cookie_name: cookie.0,
+                cookie_value: cookie.1,
+                authority,
+            },
+        })
+    }
+
+    /// Performs a unary Typert Remote RPC call (`POST /api/<endpoint>`).
+    pub async fn rpc(&self, endpoint: &str, args: Value) -> Result<Value> {
+        check_remote_endpoint(endpoint)?;
+        let rpc_id = Uuid::new_v4().to_string();
+        let envelope = json!({
+            "type": "client-request",
+            "rpcId": rpc_id,
+            "method": endpoint,
+            "payload": { "args": args },
+        });
+        let url = format!("{}/api/{endpoint}", self.session.base_url);
+        let resp = self
+            .http
+            .post(url)
+            .header(reqwest::header::COOKIE, self.session.cookie_header())
+            .json(&envelope)
+            .send()
+            .await?;
+
+        let status = resp.status().as_u16();
+        if status != 200 {
+            let msg = match status {
+                401 => "not authenticated (missing/expired cookie or Host mismatch); log in again"
+                    .to_string(),
+                403 => "request refused by Host/Origin trust fence".to_string(),
+                404 => format!("endpoint {endpoint} is not served by this Host"),
+                415 => "Host rejected content type".to_string(),
+                _ => resp.text().await.unwrap_or_default(),
+            };
+            return Err(DshError::HttpStatus {
+                status,
+                endpoint: endpoint.into(),
+                message: msg,
+            });
+        }
+
+        let decoded: Value = resp.json().await?;
+        parse_rpc_envelope(&decoded, &rpc_id, endpoint)
+    }
+
+    pub async fn list_sessions(&self) -> Result<Value> {
+        self.rpc("session/list", json!({ "_request": {} })).await
+    }
+
+    pub async fn create_session(&self, cwd: Option<&str>, title: Option<&str>) -> Result<Value> {
+        let mut req = serde_json::Map::new();
+        if let Some(c) = cwd {
+            req.insert("cwd".into(), json!(c));
+        }
+        if let Some(t) = title {
+            req.insert("title".into(), json!(t));
+        }
+        self.rpc("session/create", json!({ "_request": Value::Object(req) }))
+            .await
+    }
+
+    pub async fn rename_session(&self, session_id: &str, title: &str) -> Result<Value> {
+        self.rpc(
+            "session/rename",
+            json!({ "sessionId": session_id, "title": title }),
+        )
+        .await
+    }
+
+    pub async fn prompt(&self, session_id: &str, text: &str, mode: &str) -> Result<Value> {
+        self.rpc(
+            "session/prompt",
+            json!({
+                "sessionId": session_id,
+                "prompt": text,
+                "mode": mode,
+            }),
+        )
+        .await
+    }
+
+    pub async fn cancel(&self, session_id: &str) -> Result<Value> {
+        self.rpc("session/cancel", json!({ "sessionId": session_id }))
+            .await
+    }
+
+    pub async fn model_catalog(&self) -> Result<Value> {
+        self.rpc("session/modelCatalog", json!({})).await
+    }
+
+    pub async fn list_providers(&self) -> Result<Value> {
+        self.rpc("llm/listProviders", json!({})).await
+    }
+}
+
+pub fn parse_rpc_envelope(decoded: &Value, rpc_id: &str, endpoint: &str) -> Result<Value> {
+    if decoded.get("type").and_then(Value::as_str) != Some("server-response") {
+        return Err(DshError::Protocol(format!(
+            "{endpoint}: invalid server-response envelope"
+        )));
+    }
+    let echoed = decoded.get("rpcId").and_then(Value::as_str);
+    let result = decoded
+        .get("result")
+        .and_then(Value::as_object)
+        .ok_or_else(|| DshError::Protocol(format!("{endpoint}: server-response without result")))?;
+    if result.get("ok").and_then(Value::as_bool) == Some(true) {
+        if echoed != Some(rpc_id) {
+            return Err(DshError::Protocol(format!(
+                "{endpoint}: rpcId mismatch (sent {rpc_id}, got {echoed:?})"
+            )));
+        }
+        return Ok(result.get("value").cloned().unwrap_or(Value::Null));
+    }
+    if result.get("ok").and_then(Value::as_bool) == Some(false) {
+        let err = result.get("error").and_then(Value::as_object);
+        let code = err
+            .and_then(|e| e.get("code"))
+            .and_then(Value::as_str)
+            .unwrap_or("unknown")
+            .to_string();
+        let message = err
+            .and_then(|e| e.get("message"))
+            .and_then(Value::as_str)
+            .unwrap_or("remote call failed")
+            .to_string();
+        let details = err.and_then(|e| e.get("details")).cloned();
+        return Err(DshError::Remote {
+            code,
+            message,
+            details,
+        });
+    }
+    Err(DshError::Protocol(format!(
+        "{endpoint}: result is neither ok nor error"
+    )))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_launch_url_from_log_line() {
+        let url = DshLaunchUrl::parse("dsh web: http://127.0.0.1:3080/?token=abc123").unwrap();
+        assert_eq!(url.base_url, "http://127.0.0.1:3080");
+        assert_eq!(url.token, "abc123");
+        assert!(DshLaunchUrl::parse("http://127.0.0.1:3080/").is_err());
+    }
+
+    #[test]
+    fn validates_remote_endpoints() {
+        assert!(check_remote_endpoint("session/list").is_ok());
+        assert!(check_remote_endpoint("$events/result").is_ok());
+        assert!(check_remote_endpoint("../etc/passwd").is_err());
+        assert!(check_remote_endpoint("").is_err());
+    }
+
+    #[test]
+    fn parses_ok_and_error_envelopes() {
+        let ok = json!({
+            "type": "server-response",
+            "rpcId": "r1",
+            "result": { "ok": true, "value": { "sessions": [] } }
+        });
+        assert_eq!(
+            parse_rpc_envelope(&ok, "r1", "session/list").unwrap(),
+            json!({ "sessions": [] })
+        );
+
+        let err = json!({
+            "type": "server-response",
+            "rpcId": "invalid-request",
+            "result": { "ok": false, "error": { "code": "bad_args", "message": "missing id" } }
+        });
+        assert!(matches!(
+            parse_rpc_envelope(&err, "r1", "session/rename"),
+            Err(DshError::Remote { .. })
+        ));
+    }
+}
