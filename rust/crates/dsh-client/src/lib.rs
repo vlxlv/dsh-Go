@@ -459,6 +459,56 @@ impl DshClient {
     ) -> Result<tokio::sync::mpsc::UnboundedReceiver<Result<mux::FollowEvent>>> {
         mux::follow_session(&self.session, session_id).await
     }
+
+    /// Answers a `$events` waterfall (`$events/result`).
+    pub async fn respond_host_event(
+        &self,
+        client_id: &str,
+        event_id: &str,
+        outcome: Value,
+    ) -> Result<Value> {
+        self.rpc(
+            "$events/result",
+            json!({ "clientId": client_id, "eventId": event_id, "outcome": outcome }),
+        )
+        .await
+    }
+
+    pub async fn respond_approval(
+        &self,
+        client_id: &str,
+        event_id: &str,
+        decision: &str,
+    ) -> Result<Value> {
+        let outcome = if decision == "next" {
+            json!({ "kind": "next" })
+        } else {
+            json!({ "kind": "result", "value": decision })
+        };
+        self.respond_host_event(client_id, event_id, outcome).await
+    }
+
+    pub async fn answer_question(
+        &self,
+        client_id: &str,
+        event_id: &str,
+        answers: Value,
+    ) -> Result<Value> {
+        self.respond_host_event(
+            client_id,
+            event_id,
+            json!({ "kind": "result", "value": { "answers": answers } }),
+        )
+        .await
+    }
+
+    pub async fn execute_command(&self, session_id: &str, line: &str) -> Result<Value> {
+        self.rpc(
+            "commands/execute",
+            json!({ "agentId": session_id, "line": line, "submittedAttachments": [] }),
+        )
+        .await
+    }
 }
 
 fn http_status_msg(status: u16, endpoint: &str, body: Option<&str>) -> String {

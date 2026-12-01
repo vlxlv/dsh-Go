@@ -11,12 +11,46 @@ use tokio_tungstenite::tungstenite::http::header::{COOKIE, HOST, HeaderValue};
 use uuid::Uuid;
 
 #[derive(Debug, Clone)]
+pub struct ApprovalRequest {
+    pub event_id: String,
+    pub session_id: String,
+    pub tool_name: String,
+    pub reason: String,
+    pub raw: Value,
+}
+
+#[derive(Debug, Clone)]
+pub struct UserQuestionItem {
+    pub id: String,
+    pub question: String,
+    pub options: Vec<String>,
+    pub multi_select: bool,
+}
+
+#[derive(Debug, Clone)]
+pub struct UserQuestionRequest {
+    pub event_id: String,
+    pub session_id: String,
+    pub questions: Vec<UserQuestionItem>,
+    pub raw: Value,
+}
+
+#[derive(Debug, Clone)]
+pub enum HostEventKind {
+    Approval(ApprovalRequest),
+    UserQuestion(UserQuestionRequest),
+    Cancelled { event_id: String },
+    Emit { event: String, args: Value },
+    Unknown(Value),
+}
+
+#[derive(Debug, Clone)]
 pub enum FollowEvent {
     Ready { client_id: String },
     Snapshot(Value),
     LogEvent(Value),
     AssistantStream(Value),
-    HostEvent(Value),
+    HostEvent(HostEventKind),
     Other(Value),
 }
 
@@ -39,6 +73,110 @@ pub fn classify_follow_item(val: &Value) -> FollowEvent {
             FollowEvent::AssistantStream(val.get("frame").cloned().unwrap_or(Value::Null))
         }
         _ => FollowEvent::Other(val.clone()),
+    }
+}
+
+pub fn parse_host_event(val: &Value) -> HostEventKind {
+    match val.get("type").and_then(Value::as_str) {
+        Some("waterfall") => {
+            let event = val.get("event").and_then(Value::as_str).unwrap_or("");
+            let event_id = val
+                .get("eventId")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .to_string();
+            let agent_id = val
+                .get("agentId")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .to_string();
+            let req = val.get("request").cloned().unwrap_or(Value::Null);
+            match event {
+                "approval/request" => {
+                    let tool_name = req
+                        .get("toolName")
+                        .and_then(Value::as_str)
+                        .unwrap_or("tool")
+                        .to_string();
+                    let reason = req
+                        .get("displayReason")
+                        .and_then(|d| d.get("zh").or_else(|| d.get("en")))
+                        .and_then(Value::as_str)
+                        .or_else(|| req.get("reason").and_then(Value::as_str))
+                        .map(str::to_string)
+                        .unwrap_or_else(|| format!("Allow {tool_name}?"));
+                    HostEventKind::Approval(ApprovalRequest {
+                        event_id,
+                        session_id: agent_id,
+                        tool_name,
+                        reason,
+                        raw: req,
+                    })
+                }
+                "user-questions/request" => {
+                    let questions = req
+                        .get("questions")
+                        .and_then(Value::as_array)
+                        .map(|arr| {
+                            arr.iter()
+                                .map(|q| UserQuestionItem {
+                                    id: q
+                                        .get("id")
+                                        .and_then(Value::as_str)
+                                        .unwrap_or("")
+                                        .to_string(),
+                                    question: q
+                                        .get("question")
+                                        .and_then(Value::as_str)
+                                        .unwrap_or("")
+                                        .to_string(),
+                                    options: q
+                                        .get("options")
+                                        .and_then(Value::as_array)
+                                        .map(|opts| {
+                                            opts.iter()
+                                                .filter_map(|o| {
+                                                    o.get("label")
+                                                        .and_then(Value::as_str)
+                                                        .map(str::to_string)
+                                                })
+                                                .collect()
+                                        })
+                                        .unwrap_or_default(),
+                                    multi_select: q
+                                        .get("multiSelect")
+                                        .and_then(Value::as_bool)
+                                        .unwrap_or(false),
+                                })
+                                .collect()
+                        })
+                        .unwrap_or_default();
+                    HostEventKind::UserQuestion(UserQuestionRequest {
+                        event_id,
+                        session_id: agent_id,
+                        questions,
+                        raw: req,
+                    })
+                }
+                _ => HostEventKind::Unknown(val.clone()),
+            }
+        }
+        Some("cancel") => HostEventKind::Cancelled {
+            event_id: val
+                .get("eventId")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .to_string(),
+        },
+        Some("emit") => HostEventKind::Emit {
+            event: val
+                .get("event")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .to_string(),
+            args: val.get("args").cloned().unwrap_or(Value::Null),
+        },
+        _ => HostEventKind::Unknown(val.clone()),
     }
 }
 
@@ -154,7 +292,10 @@ pub async fn follow_session(
                                     break;
                                 }
                             }
-                        } else if tx.send(Ok(FollowEvent::HostEvent(val))).is_err() {
+                        } else if tx
+                            .send(Ok(FollowEvent::HostEvent(parse_host_event(&val))))
+                            .is_err()
+                        {
                             break;
                         }
                     } else if stream_id == follow_id
@@ -209,5 +350,34 @@ mod tests {
             build_mux_ws_url("https://dsh.example.com/").unwrap(),
             "wss://dsh.example.com/api/remote.mux"
         );
+    }
+
+    #[test]
+    fn parses_approval_and_question_waterfalls() {
+        let approval = json!({
+            "type": "waterfall",
+            "event": "approval/request",
+            "eventId": "ev1",
+            "agentId": "s1",
+            "request": { "toolName": "bash", "reason": "run ls" }
+        });
+        assert!(matches!(
+            parse_host_event(&approval),
+            HostEventKind::Approval(a) if a.event_id == "ev1" && a.tool_name == "bash"
+        ));
+
+        let question = json!({
+            "type": "waterfall",
+            "event": "user-questions/request",
+            "eventId": "ev2",
+            "agentId": "s1",
+            "request": {
+                "questions": [{ "id": "q1", "question": "Pick one", "options": [{"label": "A"}, {"label": "B"}] }]
+            }
+        });
+        assert!(matches!(
+            parse_host_event(&question),
+            HostEventKind::UserQuestion(q) if q.event_id == "ev2" && q.questions.len() == 1
+        ));
     }
 }

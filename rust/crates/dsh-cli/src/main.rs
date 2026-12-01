@@ -1,10 +1,11 @@
 use clap::{Parser, Subcommand, ValueEnum};
-use dsh_client::mux::FollowEvent;
+use dsh_client::mux::{ApprovalRequest, FollowEvent, HostEventKind, UserQuestionRequest};
 use dsh_client::{AuthSession, DshClient, DshLaunchUrl};
 use serde_json::{Value, json};
 use std::io::Write;
 use std::path::PathBuf;
 use std::process::ExitCode;
+use tokio::io::{AsyncBufReadExt, BufReader};
 
 #[derive(Parser)]
 #[command(
@@ -50,6 +51,13 @@ enum Commands {
     },
     /// Watch live session events over `/api/remote.mux`
     Watch { session_id: String },
+    /// Interactive REPL chat session with live streaming and approval prompts
+    Repl {
+        session_id: String,
+        /// Auto-approve tool requests (non-interactive / unattended)
+        #[arg(long)]
+        auto_approve: bool,
+    },
     /// Send a prompt to a session
     Chat {
         session_id: String,
@@ -59,6 +67,9 @@ enum Commands {
         /// Stream live response over `/api/remote.mux` until the turn ends
         #[arg(long)]
         stream: bool,
+        /// Auto-approve tool requests while streaming
+        #[arg(long)]
+        auto_approve: bool,
     },
     /// Cancel an active turn in a session
     Cancel { session_id: String },
@@ -200,13 +211,190 @@ fn handle_stream_event(ev: &FollowEvent, raw_json: bool) -> bool {
                 return true;
             }
         }
-        FollowEvent::HostEvent(v) | FollowEvent::Other(v) => {
+        FollowEvent::HostEvent(kind) => {
+            if raw_json {
+                match kind {
+                    HostEventKind::Approval(a) => println!(
+                        "{}",
+                        json!({"type": "approval/request", "eventId": a.event_id, "toolName": a.tool_name, "reason": a.reason})
+                    ),
+                    HostEventKind::UserQuestion(q) => println!(
+                        "{}",
+                        json!({"type": "user-questions/request", "eventId": q.event_id, "raw": q.raw})
+                    ),
+                    HostEventKind::Cancelled { event_id } => {
+                        println!("{}", json!({"type": "cancel", "eventId": event_id}));
+                    }
+                    HostEventKind::Emit { event, args } => {
+                        println!("{}", json!({"type": "emit", "event": event, "args": args}));
+                    }
+                    HostEventKind::Unknown(v) => println!("{v}"),
+                }
+            }
+        }
+        FollowEvent::Other(v) => {
             if raw_json {
                 println!("{v}");
             }
         }
     }
     false
+}
+
+async fn prompt_approval_decision(
+    req: &ApprovalRequest,
+    auto_approve: bool,
+    lines: &mut tokio::io::Lines<BufReader<tokio::io::Stdin>>,
+) -> &'static str {
+    if auto_approve {
+        eprintln!("\n[auto-approved tool `{}`: {}]", req.tool_name, req.reason);
+        return "allowed-once";
+    }
+    eprint!(
+        "\n[approval required] tool `{}`: {}\nAllow once? [y=allow-once / n=reject / p=pass]: ",
+        req.tool_name, req.reason
+    );
+    let _ = std::io::stderr().flush();
+    match lines.next_line().await {
+        Ok(Some(ans)) => match ans.trim().to_ascii_lowercase().as_str() {
+            "y" | "yes" | "a" | "allow" => "allowed-once",
+            "p" | "pass" | "next" => "next",
+            _ => "rejected",
+        },
+        _ => "next",
+    }
+}
+
+async fn prompt_user_questions(
+    req: &UserQuestionRequest,
+    lines: &mut tokio::io::Lines<BufReader<tokio::io::Stdin>>,
+) -> Value {
+    let mut answers = Vec::new();
+    for q in &req.questions {
+        eprintln!("\n[question] {}", q.question);
+        for (idx, opt) in q.options.iter().enumerate() {
+            eprintln!("  {}. {}", idx + 1, opt);
+        }
+        eprint!("Answer (number or custom text): ");
+        let _ = std::io::stderr().flush();
+        let line = lines.next_line().await.ok().flatten().unwrap_or_default();
+        let trimmed = line.trim();
+        if let Ok(num) = trimmed.parse::<usize>()
+            && let Some(label) = q.options.get(num.saturating_sub(1))
+            && num >= 1
+        {
+            answers.push(json!({ "id": q.id, "selected": [label] }));
+        } else {
+            answers.push(json!({ "id": q.id, "selected": [], "custom": trimmed }));
+        }
+    }
+    Value::Array(answers)
+}
+
+async fn handle_host_interaction(
+    client: &DshClient,
+    client_id: &str,
+    session_id: &str,
+    kind: &HostEventKind,
+    auto_approve: bool,
+    lines: &mut tokio::io::Lines<BufReader<tokio::io::Stdin>>,
+) {
+    if client_id.is_empty() {
+        return;
+    }
+    match kind {
+        HostEventKind::Approval(req) if req.session_id == session_id => {
+            let decision = prompt_approval_decision(req, auto_approve, lines).await;
+            if let Err(e) = client
+                .respond_approval(client_id, &req.event_id, decision)
+                .await
+            {
+                eprintln!("[failed to send approval: {e}]");
+            }
+        }
+        HostEventKind::UserQuestion(req) if req.session_id == session_id => {
+            let ans = prompt_user_questions(req, lines).await;
+            if let Err(e) = client.answer_question(client_id, &req.event_id, ans).await {
+                eprintln!("[failed to answer question: {e}]");
+            }
+        }
+        _ => {}
+    }
+}
+
+async fn run_repl(client: DshClient, session_id: String, auto_approve: bool) -> Result<(), String> {
+    let mut rx = client
+        .follow(&session_id)
+        .await
+        .map_err(|e| e.to_string())?;
+    let mut stdin_lines = BufReader::new(tokio::io::stdin()).lines();
+    let mut client_id = String::new();
+    let mut busy = false;
+
+    println!("Connected to session `{session_id}`. Type a message or /help, /cancel, /quit.");
+    loop {
+        if !busy {
+            print!("> ");
+            let _ = std::io::stdout().flush();
+        }
+        tokio::select! {
+            maybe_ev = rx.recv() => {
+                let Some(item) = maybe_ev else {
+                    println!("\n[stream closed]");
+                    break;
+                };
+                let ev = item.map_err(|e| e.to_string())?;
+                if let FollowEvent::Ready { client_id: cid } = &ev {
+                    client_id = cid.clone();
+                }
+                if let FollowEvent::HostEvent(kind) = &ev {
+                    handle_host_interaction(&client, &client_id, &session_id, kind, auto_approve, &mut stdin_lines).await;
+                }
+                if handle_stream_event(&ev, false) {
+                    busy = false;
+                }
+            }
+            maybe_line = stdin_lines.next_line(), if !busy => {
+                let Ok(Some(line)) = maybe_line else { break };
+                let trimmed = line.trim();
+                if trimmed.is_empty() {
+                    continue;
+                }
+                match trimmed {
+                    "/quit" | "/exit" => break,
+                    "/help" => println!("Commands: /cancel, /history, /models, /cmd <slash>, /quit"),
+                    "/cancel" => {
+                        if let Err(e) = client.cancel(&session_id).await {
+                            eprintln!("error: {e}");
+                        }
+                    }
+                    "/history" => match client.history(&session_id, 1_000_000, None, Some(20)).await {
+                        Ok(v) => print_value(&v),
+                        Err(e) => eprintln!("error: {e}"),
+                    },
+                    "/models" => match client.model_catalog().await {
+                        Ok(v) => print_value(&v),
+                        Err(e) => eprintln!("error: {e}"),
+                    },
+                    _ if trimmed.starts_with("/cmd ") => {
+                        let cmd_line = trimmed.trim_start_matches("/cmd ").trim();
+                        match client.execute_command(&session_id, cmd_line).await {
+                            Ok(v) => print_value(&v),
+                            Err(e) => eprintln!("error: {e}"),
+                        }
+                    }
+                    _ => {
+                        if let Err(e) = client.prompt(&session_id, trimmed, "queue").await {
+                            eprintln!("error: {e}");
+                        } else {
+                            busy = true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Ok(())
 }
 
 async fn run(cli: Cli) -> Result<(), String> {
@@ -359,11 +547,19 @@ async fn run(cli: Cli) -> Result<(), String> {
                 handle_stream_event(&ev, cli.json);
             }
         }
+        Commands::Repl {
+            session_id,
+            auto_approve,
+        } => {
+            let client = load_client(cli.auth_file)?;
+            run_repl(client, session_id, auto_approve).await?;
+        }
         Commands::Chat {
             session_id,
             prompt,
             mode,
             stream,
+            auto_approve,
         } => {
             let client = load_client(cli.auth_file)?;
             if !stream {
@@ -377,9 +573,25 @@ async fn run(cli: Cli) -> Result<(), String> {
                     .follow(&session_id)
                     .await
                     .map_err(|e| e.to_string())?;
+                let mut stdin_lines = BufReader::new(tokio::io::stdin()).lines();
+                let mut client_id = String::new();
                 let mut sent = false;
                 while let Some(item) = rx.recv().await {
                     let ev = item.map_err(|e| e.to_string())?;
+                    if let FollowEvent::Ready { client_id: cid } = &ev {
+                        client_id = cid.clone();
+                    }
+                    if let FollowEvent::HostEvent(kind) = &ev {
+                        handle_host_interaction(
+                            &client,
+                            &client_id,
+                            &session_id,
+                            kind,
+                            auto_approve,
+                            &mut stdin_lines,
+                        )
+                        .await;
+                    }
                     if !sent && matches!(ev, FollowEvent::Snapshot(_)) {
                         sent = true;
                         client
