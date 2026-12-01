@@ -103,8 +103,8 @@ Because SSH port-forwarding or direct `dsh web` URLs already cover remote CLI ac
 - **Release Pipeline** ([`.github/workflows/release.yml`](.github/workflows/release.yml)): triggered by `v*` tags (matching `Cargo.toml` `version`) or `workflow_dispatch`; builds binaries for `x86_64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-gnu`, `aarch64-linux-android` (Termux / API 30+), and `x86_64-pc-windows-msvc`, generates `SHA256SUMS.txt`, and publishes the GitHub Release via `gh release create`:
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.0.1
+git push origin v0.0.1
 ```
 
 ## License
