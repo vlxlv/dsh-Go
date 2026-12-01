@@ -53,14 +53,6 @@ jobs:
             ext: tar.gz
             android: true
             smoke: false
-          - target: aarch64-apple-darwin
-            os: macos-latest
-            ext: tar.gz
-            smoke: true
-          - target: x86_64-apple-darwin
-            os: macos-latest
-            ext: tar.gz
-            smoke: false
           - target: x86_64-pc-windows-msvc
             os: windows-latest
             ext: zip

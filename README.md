@@ -99,8 +99,8 @@ Because SSH port-forwarding or direct `dsh web` URLs already cover remote CLI ac
 
 ## CI & Release
 
-- **Continuous Integration** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)): runs `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, cross-OS `cargo test --workspace` (Linux / macOS / Windows), and a release build smoke test on `rust` branch pushes/PRs.
-- **Release Pipeline** ([`.github/workflows/release.yml`](.github/workflows/release.yml)): triggered by `v*` tags (matching `Cargo.toml` `version`) or `workflow_dispatch`; builds binaries for `x86_64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-gnu`, `aarch64-linux-android` (Termux / API 30+), `aarch64-apple-darwin`, `x86_64-apple-darwin`, and `x86_64-pc-windows-msvc`, generates `SHA256SUMS.txt`, and publishes the GitHub Release via `gh release create`:
+- **Continuous Integration** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)): runs `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, cross-OS `cargo test --workspace` (Linux / Windows), and a release build smoke test on `rust` branch pushes/PRs.
+- **Release Pipeline** ([`.github/workflows/release.yml`](.github/workflows/release.yml)): triggered by `v*` tags (matching `Cargo.toml` `version`) or `workflow_dispatch`; builds binaries for `x86_64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-gnu`, `aarch64-linux-android` (Termux / API 30+), and `x86_64-pc-windows-msvc`, generates `SHA256SUMS.txt`, and publishes the GitHub Release via `gh release create`:
 
 ```bash
 git tag v0.1.0
