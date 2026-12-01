@@ -4,10 +4,10 @@
 **Glossary**: See [GLOSSARY.md](GLOSSARY.md)
 
 ## Workspace Crates
-- [x] `crates/dsh-client` — Launch-token login, `dsh-auth-*` cookie persistence, `DshRpc` wire envelope (`POST /api/<endpoint>`), session/chat/model/provider APIs
-- [x] `crates/dsh-cli` — `clap` CLI (`login`, `status`, `sessions`, `chat`, `cancel`, `models`, `providers`, `rpc`)
+- [x] `crates/dsh-client` — Launch-token login, `dsh-auth-*` cookie persistence, `DshRpc` wire envelope (`POST /api/<endpoint>`), `/api/remote.mux` WebSocket streaming (`$events` + `session/follow`), session/chat/history/model/provider/deletion APIs
+- [x] `crates/dsh-cli` — `clap` CLI (`login`, `status`, `sessions` [`list`/`create`/`rename`/`fork`/`search`/`archive`/`unarchive`/`delete`], `history`, `watch`, `chat [--stream]`, `cancel`, `models`, `use-model`, `providers`, `rpc`)
 
 ## Next CLI Enhancements (Planned)
-- [ ] `/api/remote.mux` WebSocket live streaming (`watch` / `chat --stream`)
+- [ ] Interactive REPL chat mode with `$events/result` approval/question prompts
 - [ ] `dsh-remote` encrypted tunnel carrier (`russh` / `webrtc`)
 - [ ] Local media header & URL/IP validation helpers (`dsh-cli media`)

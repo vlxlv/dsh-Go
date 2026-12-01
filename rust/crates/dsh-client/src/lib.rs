@@ -1,8 +1,10 @@
-//! Pure Rust client for the DeepSeek Harness (`dsh web`) HTTP/RPC API.
+//! Pure Rust client for the DeepSeek Harness (`dsh web`) HTTP/RPC/Mux API.
+
+pub mod mux;
 
 use reqwest::redirect::Policy;
 use serde::{Deserialize, Serialize};
-use serde_json::{Value, json};
+use serde_json::{Map, Value, json};
 use std::path::{Path, PathBuf};
 use thiserror::Error;
 use url::Url;
@@ -14,6 +16,8 @@ pub enum DshError {
     InvalidLaunchUrl,
     #[error("invalid Remote endpoint: {0}")]
     InvalidEndpoint(String),
+    #[error("invalid session id")]
+    InvalidSessionId,
     #[error("not authenticated; run `dsh-cli login <launch-url>` first")]
     NotAuthenticated,
     #[error("HTTP {status} from {endpoint}: {message}")]
@@ -230,18 +234,10 @@ impl DshClient {
 
         let status = resp.status().as_u16();
         if status != 200 {
-            let msg = match status {
-                401 => "not authenticated (missing/expired cookie or Host mismatch); log in again"
-                    .to_string(),
-                403 => "request refused by Host/Origin trust fence".to_string(),
-                404 => format!("endpoint {endpoint} is not served by this Host"),
-                415 => "Host rejected content type".to_string(),
-                _ => resp.text().await.unwrap_or_default(),
-            };
             return Err(DshError::HttpStatus {
                 status,
                 endpoint: endpoint.into(),
-                message: msg,
+                message: http_status_msg(status, endpoint, resp.text().await.ok().as_deref()),
             });
         }
 
@@ -253,49 +249,225 @@ impl DshClient {
         self.rpc("session/list", json!({ "_request": {} })).await
     }
 
-    pub async fn create_session(&self, cwd: Option<&str>, title: Option<&str>) -> Result<Value> {
-        let mut req = serde_json::Map::new();
+    pub async fn create_session(
+        &self,
+        cwd: Option<&str>,
+        workspace_id: Option<&str>,
+        agent_preset: Option<&str>,
+    ) -> Result<Value> {
+        let mut req = Map::new();
         if let Some(c) = cwd {
             req.insert("cwd".into(), json!(c));
         }
-        if let Some(t) = title {
-            req.insert("title".into(), json!(t));
+        if let Some(w) = workspace_id {
+            req.insert("workspaceId".into(), json!(w));
         }
-        self.rpc("session/create", json!({ "_request": Value::Object(req) }))
+        if let Some(p) = agent_preset {
+            req.insert("agentPreset".into(), json!(p));
+        }
+        self.rpc("session/create", json!({ "request": Value::Object(req) }))
             .await
     }
 
     pub async fn rename_session(&self, session_id: &str, title: &str) -> Result<Value> {
         self.rpc(
             "session/rename",
-            json!({ "sessionId": session_id, "title": title }),
+            json!({ "request": { "sessionId": session_id, "title": title } }),
         )
         .await
     }
 
-    pub async fn prompt(&self, session_id: &str, text: &str, mode: &str) -> Result<Value> {
+    pub async fn fork_session(&self, session_id: &str, at_seq: Option<i64>) -> Result<Value> {
+        let mut req = Map::new();
+        req.insert("sessionId".into(), json!(session_id));
+        if let Some(seq) = at_seq {
+            req.insert("atSeq".into(), json!(seq));
+        }
+        self.rpc("session/fork", json!({ "request": Value::Object(req) }))
+            .await
+    }
+
+    pub async fn search_sessions(&self, query: &str) -> Result<Value> {
+        self.rpc("session/search", json!({ "request": { "query": query } }))
+            .await
+    }
+
+    pub async fn archive_session(&self, session_id: &str, stop_activity: bool) -> Result<Value> {
+        self.rpc(
+            "workspace/archiveSession",
+            json!({ "request": { "sessionId": session_id, "stopActivity": stop_activity } }),
+        )
+        .await
+    }
+
+    pub async fn unarchive_session(&self, session_id: &str) -> Result<Value> {
+        self.rpc(
+            "workspace/unarchiveSession",
+            json!({ "request": { "sessionId": session_id } }),
+        )
+        .await
+    }
+
+    pub async fn history(
+        &self,
+        session_id: &str,
+        through_seq: i64,
+        before_seq: Option<i64>,
+        max_messages: Option<i64>,
+    ) -> Result<Value> {
+        let mut req = Map::new();
+        req.insert("address".into(), json!(session_id));
+        req.insert("throughSeq".into(), json!(through_seq));
+        if let Some(b) = before_seq {
+            req.insert("beforeSeq".into(), json!(b));
+        }
+        if let Some(m) = max_messages {
+            req.insert("maxMessages".into(), json!(m));
+        }
+        self.rpc("session/page", json!({ "request": Value::Object(req) }))
+            .await
+    }
+
+    /// Submits a text prompt (`session/prompt`) and returns the generated `requestId`.
+    pub async fn prompt(&self, session_id: &str, text: &str, mode: &str) -> Result<String> {
+        let request_id = Uuid::new_v4().to_string();
         self.rpc(
             "session/prompt",
             json!({
-                "sessionId": session_id,
-                "prompt": text,
-                "mode": mode,
+                "request": {
+                    "requestId": request_id,
+                    "sessionId": session_id,
+                    "mode": mode,
+                    "content": [{ "type": "text", "text": text }],
+                }
             }),
         )
-        .await
+        .await?;
+        Ok(request_id)
     }
 
     pub async fn cancel(&self, session_id: &str) -> Result<Value> {
-        self.rpc("session/cancel", json!({ "sessionId": session_id }))
-            .await
+        self.rpc(
+            "session/cancel",
+            json!({ "request": { "sessionId": session_id } }),
+        )
+        .await
     }
 
     pub async fn model_catalog(&self) -> Result<Value> {
         self.rpc("session/modelCatalog", json!({})).await
     }
 
+    pub async fn select_model(
+        &self,
+        session_id: &str,
+        provider: &str,
+        model: &str,
+        reasoning_effort: Option<&str>,
+    ) -> Result<Value> {
+        let mut req = Map::new();
+        req.insert("sessionId".into(), json!(session_id));
+        req.insert("provider".into(), json!(provider));
+        req.insert("model".into(), json!(model));
+        if let Some(e) = reasoning_effort {
+            req.insert("reasoningEffort".into(), json!(e));
+        }
+        self.rpc(
+            "session/selectModel",
+            json!({ "request": Value::Object(req) }),
+        )
+        .await
+    }
+
     pub async fn list_providers(&self) -> Result<Value> {
         self.rpc("llm/listProviders", json!({})).await
+    }
+
+    pub async fn supports_session_deletion(&self) -> Result<bool> {
+        let url = format!("{}/dsh-go/v1/sessions/deletion", self.session.base_url);
+        let resp = self
+            .http
+            .get(url)
+            .header(reqwest::header::COOKIE, self.session.cookie_header())
+            .send()
+            .await?;
+        let status = resp.status().as_u16();
+        if matches!(status, 404 | 405 | 501) {
+            return Ok(false);
+        }
+        if status != 200 {
+            return Err(DshError::HttpStatus {
+                status,
+                endpoint: "/dsh-go/v1/sessions/deletion".into(),
+                message: "session deletion capability unavailable".into(),
+            });
+        }
+        let body: Value = resp.json().await?;
+        Ok(body.get("version").and_then(Value::as_i64) == Some(1)
+            && body.get("supported").and_then(Value::as_bool) == Some(true))
+    }
+
+    pub async fn delete_session_permanently(&self, session_id: &str) -> Result<()> {
+        if session_id.is_empty()
+            || session_id.len() > 256
+            || session_id.bytes().any(|b| b < 0x20 || b == 0x7f)
+        {
+            return Err(DshError::InvalidSessionId);
+        }
+        let url = format!("{}/dsh-go/v1/sessions/delete", self.session.base_url);
+        let resp = self
+            .http
+            .post(url)
+            .header(reqwest::header::COOKIE, self.session.cookie_header())
+            .json(&json!({ "sessionId": session_id }))
+            .send()
+            .await?;
+        let status = resp.status().as_u16();
+        let body: Value = resp.json().await.unwrap_or(Value::Null);
+        if status != 200 {
+            if let Some(code) = body
+                .get("error")
+                .and_then(|e| e.get("code"))
+                .and_then(Value::as_str)
+                .filter(|c| !c.is_empty() && c.len() <= 80)
+            {
+                return Err(DshError::Remote {
+                    code: code.into(),
+                    message: "Host refused session deletion".into(),
+                    details: None,
+                });
+            }
+            return Err(DshError::HttpStatus {
+                status,
+                endpoint: "/dsh-go/v1/sessions/delete".into(),
+                message: "session deletion failed".into(),
+            });
+        }
+        if body.get("deleted").and_then(Value::as_bool) != Some(true)
+            || body.get("sessionId").and_then(Value::as_str) != Some(session_id)
+        {
+            return Err(DshError::Protocol(
+                "session deletion reply did not confirm the requested session".into(),
+            ));
+        }
+        Ok(())
+    }
+
+    pub async fn follow(
+        &self,
+        session_id: &str,
+    ) -> Result<tokio::sync::mpsc::UnboundedReceiver<Result<mux::FollowEvent>>> {
+        mux::follow_session(&self.session, session_id).await
+    }
+}
+
+fn http_status_msg(status: u16, endpoint: &str, body: Option<&str>) -> String {
+    match status {
+        401 => "not authenticated (missing/expired cookie or Host mismatch); log in again".into(),
+        403 => "request refused by Host/Origin trust fence".into(),
+        404 => format!("endpoint {endpoint} is not served by this Host"),
+        415 => "Host rejected content type".into(),
+        _ => body.unwrap_or("").to_string(),
     }
 }
 
@@ -367,11 +539,11 @@ mod tests {
         let ok = json!({
             "type": "server-response",
             "rpcId": "r1",
-            "result": { "ok": true, "value": { "sessions": [] } }
+            "result": { "ok": true, "value": { "items": [] } }
         });
         assert_eq!(
             parse_rpc_envelope(&ok, "r1", "session/list").unwrap(),
-            json!({ "sessions": [] })
+            json!({ "items": [] })
         );
 
         let err = json!({
