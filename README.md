@@ -97,10 +97,29 @@ The multi-hop encrypted remote relay/WebRTC transport in `packages/dsh_remote` l
 
 Because SSH port-forwarding or direct `dsh web` URLs already cover remote CLI access cleanly, `dsh_remote` is intentionally not bundled into `dsh-cli` yet; if needed later, protocol reference sources and test vectors are preserved on the `main` branch under `packages/dsh_remote/test/fixtures/`.
 
+## Termux (Android 8+)
+
+`dsh-cli` uses pure Rust + `rustls`/`ring` (no OpenSSL or Node native addons), so it runs directly inside [Termux](https://termux.com/) alongside [deepseek-harness-termux](https://github.com/Vengisk/deepseek-harness-termux):
+
+```bash
+# Option 1: install prebuilt aarch64-linux-android binary from GitHub Releases
+curl -fsSL https://github.com/vlxlv/dsh-Go/releases/latest/download/dsh-cli-v0.0.1-aarch64-linux-android.tar.gz \
+  | tar -xz -C "$PREFIX/bin" dsh-cli
+
+# Option 2: build directly inside Termux
+pkg install -y rust clang git
+git clone -b rust https://github.com/vlxlv/dsh-Go.git
+cargo install --path dsh-Go/crates/dsh-cli
+
+# Pair with a local Termux `dsh web` host (http://127.0.0.1:3080)
+dsh-cli login "dsh web: http://127.0.0.1:3080/?token=..."
+dsh-cli run "hello" --auto-approve
+```
+
 ## CI & Release
 
 - **Continuous Integration** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)): runs `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, cross-OS `cargo test --workspace` (Linux / Windows), and a release build smoke test on `rust` branch pushes/PRs.
-- **Release Pipeline** ([`.github/workflows/release.yml`](.github/workflows/release.yml)): triggered by `v*` tags (matching `Cargo.toml` `version`) or `workflow_dispatch`; builds binaries for `x86_64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-gnu`, `aarch64-linux-android` (Termux / API 30+), and `x86_64-pc-windows-msvc`, generates `SHA256SUMS.txt`, and publishes the GitHub Release via `gh release create`:
+- **Release Pipeline** ([`.github/workflows/release.yml`](.github/workflows/release.yml)): triggered by `v*` tags (matching `Cargo.toml` `version`) or `workflow_dispatch`; builds binaries for `x86_64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-gnu`, `aarch64-linux-android` (Termux / Android 8+, API 26+), and `x86_64-pc-windows-msvc`, generates `SHA256SUMS.txt`, and publishes the GitHub Release via `gh release create`:
 
 ```bash
 git tag v0.0.1
