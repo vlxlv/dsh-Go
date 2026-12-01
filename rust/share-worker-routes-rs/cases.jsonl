@@ -1,0 +1,525 @@
+{"fn":"parseRoutes","args":[true],"ok":["global"]}
+{"fn":"parseRoutes","args":[null],"ok":["global"]}
+{"fn":"parseRoutes","args":[{"a":"b"}],"ok":["global"]}
+{"fn":"parseRoutes","args":[0],"ok":["global"]}
+{"fn":"parseRoutes","args":[[]],"ok":["global"]}
+{"fn":"parseRoutes","args":[{"a":{"b":"c"}}],"ok":["global"]}
+{"fn":"parseRoutes","args":[["a",1]],"ok":["global"]}
+{"fn":"parseRoutes","args":["x"],"ok":["global"]}
+{"fn":"parseRoutes","args":[{}],"ok":["global"]}
+{"fn":"parseRoutes","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":["global"]}
+{"fn":"parseRoutes","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":["global"]}
+{"fn":"parseRoutes","args":[[3,1,2]],"ok":["global"]}
+{"fn":"githubUrl","args":["😀","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["a😀b😀c","😀"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va%F0%9F%98%80b%F0%9F%98%80c/%F0%9F%98%80"}
+{"fn":"githubUrl","args":["c","abc"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vc/abc"}
+{"fn":"githubUrl","args":["src/a/b.ts","rc/a/"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vsrc%2Fa%2Fb.ts/rc%2Fa%2F"}
+{"fn":"githubUrl","args":["a..b","HELLO"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va..b/HELLO"}
+{"fn":"githubUrl","args":["a.b.c","日本語のテキスト"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va.b.c/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88"}
+{"fn":"githubUrl","args":["﻿bom","a:b:c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%EF%BB%BFbom/a%3Ab%3Ac"}
+{"fn":"githubUrl","args":["ünïcödé","😀"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C3%BCn%C3%AFc%C3%B6d%C3%A9/%F0%9F%98%80"}
+{"fn":"githubUrl","args":["straßeΣΊΣΥΦΟΣ","helloabc"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vstra%C3%9Fe%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3/helloabc"}
+{"fn":"githubUrl","args":["abcHello World","  padded  "],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vabcHello%20World/%20%20padded%20%20"}
+{"fn":"githubUrl","args":["😀b","a..ba😀b😀c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80b/a..ba%F0%9F%98%80b%F0%9F%98%80c"}
+{"fn":"githubUrl","args":["a:b:c","HELLO"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va%3Ab%3Ac/HELLO"}
+{"fn":"githubUrl","args":["a:b:c","tab\tseparated"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va%3Ab%3Ac/tab%09separated"}
+{"fn":"githubUrl","args":["﻿bom","a😀b😀c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%EF%BB%BFbom/a%F0%9F%98%80b%F0%9F%98%80c"}
+{"fn":"githubUrl","args":["  padded  ünïcödé",".leadingtab\tseparated"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%20%20padded%20%20%C3%BCn%C3%AFc%C3%B6d%C3%A9/.leadingtab%09separated"}
+{"fn":"githubUrl","args":["İstanbul","Hello World"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C4%B0stanbul/Hello%20World"}
+{"fn":"githubUrl","args":["tab\tseparated",":a"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vtab%09separated/%3Aa"}
+{"fn":"githubUrl","args":["ΣΊΣΥΦΟΣ","ΣΊΣΥ"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3/%CE%A3%CE%8A%CE%A3%CE%A5"}
+{"fn":"githubUrl","args":["./x/**/*.json.leading","a.b.c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v.%2Fx%2F**%2F*.json.leading/a.b.c"}
+{"fn":"githubUrl","args":["  padded  ","trailing."],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%20%20padded%20%20/trailing."}
+{"fn":"githubUrl","args":["key_name-1","k"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vkey_name-1/k"}
+{"fn":"githubUrl","args":["😀","tab\tseparated"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/tab%09separated"}
+{"fn":"githubUrl","args":["a..b","..b"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va..b/..b"}
+{"fn":"githubUrl","args":["Σ","ΣΊΣΥΦΟΣ"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%CE%A3/%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3"}
+{"fn":"githubUrl","args":["﻿bom","ns:key.path"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%EF%BB%BFbom/ns%3Akey.path"}
+{"fn":"githubUrl","args":["hello日本語のテキスト",".leading"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vhello%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88/.leading"}
+{"fn":"githubUrl","args":["ns:key.path","日本語のテキスト"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vns%3Akey.path/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88"}
+{"fn":"githubUrl","args":["a.b.c","Hello World"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va.b.c/Hello%20World"}
+{"fn":"githubUrl","args":["a😀b😀cemoji 👍🏽 mix","a"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va%F0%9F%98%80b%F0%9F%98%80cemoji%20%F0%9F%91%8D%F0%9F%8F%BD%20mix/a"}
+{"fn":"githubUrl","args":["😀","日本語のテキスト"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88"}
+{"fn":"githubUrl","args":["line1\nline2HELLO","helloa😀b😀c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vline1%0Aline2HELLO/helloa%F0%9F%98%80b%F0%9F%98%80c"}
+{"fn":"githubUrl","args":["😀HE","😀hello world"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80HE/%F0%9F%98%80hello%20world"}
+{"fn":"githubUrl","args":["straße","a😀b😀ctab\tseparated"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vstra%C3%9Fe/a%F0%9F%98%80b%F0%9F%98%80ctab%09separated"}
+{"fn":"githubUrl","args":["hello world","hello world"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vhello%20world/hello%20world"}
+{"fn":"githubUrl","args":["日本語のテキスト","  padded  "],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88/%20%20padded%20%20"}
+{"fn":"githubUrl","args":["İstanbul","é"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C4%B0stanbul/e%CC%81"}
+{"fn":"githubUrl","args":["emoji 👍🏽 mix","hello world"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vemoji%20%F0%9F%91%8D%F0%9F%8F%BD%20mix/hello%20world"}
+{"fn":"githubUrl","args":["{name} has {count} items","trailing.😀"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%7Bname%7D%20has%20%7Bcount%7D%20items/trailing.%F0%9F%98%80"}
+{"fn":"githubUrl","args":["a😀b😀c","ΣΊΣΥΦΟΣ"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va%F0%9F%98%80b%F0%9F%98%80c/%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3"}
+{"fn":"githubUrl","args":["d","hello world"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vd/hello%20world"}
+{"fn":"githubUrl","args":["﻿bom",""],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%EF%BB%BFbom/"}
+{"fn":"githubUrl","args":["a","A"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va/A"}
+{"fn":"githubUrl","args":["b","tab\tseparated"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vb/tab%09separated"}
+{"fn":"githubUrl","args":["abc日本語のテキスト","emoji 👍🏽 mix"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vabc%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88/emoji%20%F0%9F%91%8D%F0%9F%8F%BD%20mix"}
+{"fn":"githubUrl","args":["ab","HELLO"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vab/HELLO"}
+{"fn":"githubUrl","args":["e","日本語のテキストline1\nline2"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/ve/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88line1%0Aline2"}
+{"fn":"githubUrl","args":["  padded  😀","dde"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%20%20padded%20%20%F0%9F%98%80/dde"}
+{"fn":"githubUrl","args":["ünïcödé","NÏC"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C3%BCn%C3%AFc%C3%B6d%C3%A9/N%C3%8FC"}
+{"fn":"githubUrl","args":["ΣΊΣΥΦΟΣ","straße"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3/stra%C3%9Fe"}
+{"fn":"githubUrl","args":[":","a:b:cHello World"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%3A/a%3Ab%3AcHello%20World"}
+{"fn":"githubUrl","args":["İstanbul","key_name-1"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C4%B0stanbul/key_name-1"}
+{"fn":"githubUrl","args":["é","ns:key.path"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/ve%CC%81/ns%3Akey.path"}
+{"fn":"githubUrl","args":["  padded  😀","ΣΊΣΥΦΟΣ"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%20%20padded%20%20%F0%9F%98%80/%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3"}
+{"fn":"githubUrl","args":["key_name-1","tab\tseparateda😀b😀c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vkey_name-1/tab%09separateda%F0%9F%98%80b%F0%9F%98%80c"}
+{"fn":"githubUrl","args":["HELLO","é"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vHELLO/e%CC%81"}
+{"fn":"githubUrl","args":["straße","./x/**/*.json"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vstra%C3%9Fe/.%2Fx%2F**%2F*.json"}
+{"fn":"githubUrl","args":["a😀b😀c","abc"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va%F0%9F%98%80b%F0%9F%98%80c/abc"}
+{"fn":"githubUrl","args":["abcHELLO","abc"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vabcHELLO/abc"}
+{"fn":"githubUrl","args":["Hello World",".leading"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vHello%20World/.leading"}
+{"fn":"githubUrl","args":[":","emoji 👍🏽 mix"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%3A/emoji%20%F0%9F%91%8D%F0%9F%8F%BD%20mix"}
+{"fn":"githubUrl","args":["HELLO","emoji 👍🏽 mix"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vHELLO/emoji%20%F0%9F%91%8D%F0%9F%8F%BD%20mix"}
+{"fn":"githubUrl","args":["a😀b😀c","HELLO"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va%F0%9F%98%80b%F0%9F%98%80c/HELLO"}
+{"fn":"githubUrl","args":["","ünïcödé"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v/%C3%BCn%C3%AFc%C3%B6d%C3%A9"}
+{"fn":"githubUrl","args":["é","emoji 👍🏽 mix"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/ve%CC%81/emoji%20%F0%9F%91%8D%F0%9F%8F%BD%20mix"}
+{"fn":"githubUrl","args":["ns:key.path","tab\tseparated"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vns%3Akey.path/tab%09separated"}
+{"fn":"githubUrl","args":["a:b:c",".leading日本語のテキスト"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va%3Ab%3Ac/.leading%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88"}
+{"fn":"githubUrl","args":[".leading","./x/**/*.json"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v.leading/.%2Fx%2F**%2F*.json"}
+{"fn":"githubUrl","args":["HELLOa.b.c","ab"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vHELLOa.b.c/ab"}
+{"fn":"githubUrl","args":["hello world","a😀b😀c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vhello%20world/a%F0%9F%98%80b%F0%9F%98%80c"}
+{"fn":"githubUrl","args":["trailing.","emoji 👍🏽 mix"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vtrailing./emoji%20%F0%9F%91%8D%F0%9F%8F%BD%20mix"}
+{"fn":"githubUrl","args":[".leading","N"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v.leading/N"}
+{"fn":"githubUrl","args":["HELLO","ns:key.path"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vHELLO/ns%3Akey.path"}
+{"fn":"githubUrl","args":["﻿bomline1\nline2","trailing."],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%EF%BB%BFbomline1%0Aline2/trailing."}
+{"fn":"githubUrl","args":["a..b","a..b"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va..b/a..b"}
+{"fn":"githubUrl","args":["é","tab\tseparated"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/ve%CC%81/tab%09separated"}
+{"fn":"githubUrl","args":["a..bhello world","HELLO"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va..bhello%20world/HELLO"}
+{"fn":"githubUrl","args":[".leading","a..b"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v.leading/a..b"}
+{"fn":"githubUrl","args":["abca😀b😀c","a.b.c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vabca%F0%9F%98%80b%F0%9F%98%80c/a.b.c"}
+{"fn":"githubUrl","args":["key_name-1","  padded  "],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vkey_name-1/%20%20padded%20%20"}
+{"fn":"githubUrl","args":[":","é"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%3A/e%CC%81"}
+{"fn":"githubUrl","args":["hello world","./x/**/*.json"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vhello%20world/.%2Fx%2F**%2F*.json"}
+{"fn":"githubUrl","args":["a:b:c","hello world"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va%3Ab%3Ac/hello%20world"}
+{"fn":"githubUrl","args":["","./x/**/*.json"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v/.%2Fx%2F**%2F*.json"}
+{"fn":"githubUrl","args":["{name} has {count} items日本語のテキスト","emoji 👍🏽 mix日本語のテキスト"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%7Bname%7D%20has%20%7Bcount%7D%20items%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88/emoji%20%F0%9F%91%8D%F0%9F%8F%BD%20mix%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88"}
+{"fn":"githubUrl","args":["﻿bom","日本語のテキスト"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%EF%BB%BFbom/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88"}
+{"fn":"githubUrl","args":["tab\tseparated","a😀b😀c./x/**/*.json"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vtab%09separated/a%F0%9F%98%80b%F0%9F%98%80c.%2Fx%2F**%2F*.json"}
+{"fn":"githubUrl","args":["a","trailing."],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va/trailing."}
+{"fn":"githubUrl","args":["﻿boma","emoji 👍🏽 mix"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%EF%BB%BFboma/emoji%20%F0%9F%91%8D%F0%9F%8F%BD%20mix"}
+{"fn":"githubUrl","args":["src/a/b.ts","ns:key.path"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vsrc%2Fa%2Fb.ts/ns%3Akey.path"}
+{"fn":"githubUrl","args":["{name} has {count} items","AM"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%7Bname%7D%20has%20%7Bcount%7D%20items/AM"}
+{"fn":"githubUrl","args":["ΣΊΣΥΦΟΣ",":"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3/%3A"}
+{"fn":"githubUrl","args":["Hello World","a😀b😀c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vHello%20World/a%F0%9F%98%80b%F0%9F%98%80c"}
+{"fn":"githubUrl","args":["a","a..bns:key.path"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va/a..bns%3Akey.path"}
+{"fn":"githubUrl","args":["ld","hello world"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vld/hello%20world"}
+{"fn":"githubUrl","args":["straße","ΣΊΣΥΦΟΣ"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vstra%C3%9Fe/%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3"}
+{"fn":"githubUrl","args":["straße","ß"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vstra%C3%9Fe/%C3%9F"}
+{"fn":"githubUrl","args":["  padded  a😀b😀c","emoji 👍🏽 mixabc"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%20%20padded%20%20a%F0%9F%98%80b%F0%9F%98%80c/emoji%20%F0%9F%91%8D%F0%9F%8F%BD%20mixabc"}
+{"fn":"githubUrl","args":["straße","  padded  a.b.c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vstra%C3%9Fe/%20%20padded%20%20a.b.c"}
+{"fn":"githubUrl","args":["日本語のテキスト","trailing."],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88/trailing."}
+{"fn":"githubUrl","args":["a..bstraße","  padded  "],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va..bstra%C3%9Fe/%20%20padded%20%20"}
+{"fn":"githubUrl","args":["İstanbul:",".leading"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C4%B0stanbul%3A/.leading"}
+{"fn":"githubUrl","args":["é","é"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/ve%CC%81/e%CC%81"}
+{"fn":"githubUrl","args":["HELLO","abc"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vHELLO/abc"}
+{"fn":"githubUrl","args":["a..b","a.b.ca😀b😀c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va..b/a.b.ca%F0%9F%98%80b%F0%9F%98%80c"}
+{"fn":"githubUrl","args":["src/a/b.ts","ΣΊΣΥΦΟΣ"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vsrc%2Fa%2Fb.ts/%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3"}
+{"fn":"githubUrl","args":["","İstanbul"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v/%C4%B0stanbul"}
+{"fn":"githubUrl","args":["😀",":"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/%3A"}
+{"fn":"githubUrl","args":["﻿bomHELLO","bo"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%EF%BB%BFbomHELLO/bo"}
+{"fn":"githubUrl","args":[":a","hello world"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%3Aa/hello%20world"}
+{"fn":"githubUrl","args":["tems","{name} has {count} items"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vtems/%7Bname%7D%20has%20%7Bcount%7D%20items"}
+{"fn":"githubUrl","args":["tab\tseparateda..b","ünïcödéhello"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vtab%09separateda..b/%C3%BCn%C3%AFc%C3%B6d%C3%A9hello"}
+{"fn":"githubUrl","args":["src/a/b.ts","a.b.c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vsrc%2Fa%2Fb.ts/a.b.c"}
+{"fn":"githubUrl","args":["😀","😀"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/%F0%9F%98%80"}
+{"fn":"githubUrl","args":["İstanbul","nbul"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C4%B0stanbul/nbul"}
+{"fn":"githubUrl","args":[":","key_name-1"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%3A/key_name-1"}
+{"fn":"githubUrl","args":["İstanbul","ünïcödé"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C4%B0stanbul/%C3%BCn%C3%AFc%C3%B6d%C3%A9"}
+{"fn":"githubUrl","args":["trailing.","hello"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vtrailing./hello"}
+{"fn":"githubUrl","args":["İstanbul","straße"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C4%B0stanbul/stra%C3%9Fe"}
+{"fn":"githubUrl","args":["abc","C"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vabc/C"}
+{"fn":"githubUrl","args":["😀B😀C","a😀b😀ca.b.c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80B%F0%9F%98%80C/a%F0%9F%98%80b%F0%9F%98%80ca.b.c"}
+{"fn":"githubUrl","args":["テキス","日本語のテキストline1\nline2"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%E3%83%86%E3%82%AD%E3%82%B9/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88line1%0Aline2"}
+{"fn":"githubUrl","args":["el","﻿bomhello world"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vel/%EF%BB%BFbomhello%20world"}
+{"fn":"githubUrl","args":["hello","ΣΊΣΥΦΟΣ"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vhello/%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3"}
+{"fn":"githubUrl","args":["a","{name} has {count} items"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va/%7Bname%7D%20has%20%7Bcount%7D%20items"}
+{"fn":"githubUrl","args":["trailing.","日本語のテキスト"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vtrailing./%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88"}
+{"fn":"githubUrl","args":["hello world","trailing.é"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vhello%20world/trailing.e%CC%81"}
+{"fn":"githubUrl","args":["日本語のテキスト","a😀b😀c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88/a%F0%9F%98%80b%F0%9F%98%80c"}
+{"fn":"githubUrl","args":["KE","ns:key.path"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vKE/ns%3Akey.path"}
+{"fn":"githubUrl","args":["Hello World","emoji 👍🏽 mix"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vHello%20World/emoji%20%F0%9F%91%8D%F0%9F%8F%BD%20mix"}
+{"fn":"githubUrl","args":["hello world","src/a/b.ts"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vhello%20world/src%2Fa%2Fb.ts"}
+{"fn":"githubUrl","args":["astraße","  padded  "],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vastra%C3%9Fe/%20%20padded%20%20"}
+{"fn":"githubUrl","args":["./x/**/*.json","Hello World"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v.%2Fx%2F**%2F*.json/Hello%20World"}
+{"fn":"githubUrl","args":["İstanbula","a..b"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C4%B0stanbula/a..b"}
+{"fn":"githubUrl","args":["😀straße","{name} has {count} items"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80stra%C3%9Fe/%7Bname%7D%20has%20%7Bcount%7D%20items"}
+{"fn":"githubUrl","args":["straßeİstanbul","./x/**/*.json"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vstra%C3%9Fe%C4%B0stanbul/.%2Fx%2F**%2F*.json"}
+{"fn":"githubUrl","args":["./x/**/*.json","abİstanbul"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v.%2Fx%2F**%2F*.json/ab%C4%B0stanbul"}
+{"fn":"githubUrl","args":["key_name-1a😀b😀c","key_name-1"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vkey_name-1a%F0%9F%98%80b%F0%9F%98%80c/key_name-1"}
+{"fn":"githubUrl","args":["din",".leading"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vdin/.leading"}
+{"fn":"githubUrl","args":["straße","a😀b😀c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vstra%C3%9Fe/a%F0%9F%98%80b%F0%9F%98%80c"}
+{"fn":"githubUrl","args":["hello","HELLO"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vhello/HELLO"}
+{"fn":"githubUrl","args":["ns:key.path","a:b:cİstanbul"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vns%3Akey.path/a%3Ab%3Ac%C4%B0stanbul"}
+{"fn":"githubUrl","args":["ünïcödé","İstanbul"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C3%BCn%C3%AFc%C3%B6d%C3%A9/%C4%B0stanbul"}
+{"fn":"githubUrl","args":["hello world","emoji 👍🏽 mix"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vhello%20world/emoji%20%F0%9F%91%8D%F0%9F%8F%BD%20mix"}
+{"fn":"githubUrl","args":["c","a:b:c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vc/a%3Ab%3Ac"}
+{"fn":"githubUrl","args":["  PAD","  padded  "],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%20%20PAD/%20%20padded%20%20"}
+{"fn":"githubUrl","args":["a..b  padded  ","abc"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va..b%20%20padded%20%20/abc"}
+{"fn":"githubUrl","args":["line1\nline2","a:b:c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vline1%0Aline2/a%3Ab%3Ac"}
+{"fn":"githubUrl","args":["﻿bom","o"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%EF%BB%BFbom/o"}
+{"fn":"githubUrl","args":["","ns:key.path"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v/ns%3Akey.path"}
+{"fn":"githubUrl","args":["ns:key.path","a..b"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vns%3Akey.path/a..b"}
+{"fn":"githubUrl","args":["straße","{name} has {count} items"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vstra%C3%9Fe/%7Bname%7D%20has%20%7Bcount%7D%20items"}
+{"fn":"githubUrl","args":["tab\tseparated","a:b:c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vtab%09separated/a%3Ab%3Ac"}
+{"fn":"githubUrl","args":["src/a/b.ts","a😀b😀c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vsrc%2Fa%2Fb.ts/a%F0%9F%98%80b%F0%9F%98%80c"}
+{"fn":"githubUrl","args":["abctab\tseparated",""],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vabctab%09separated/"}
+{"fn":"githubUrl","args":["src/a/b.ts","line1\nline2"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vsrc%2Fa%2Fb.ts/line1%0Aline2"}
+{"fn":"githubUrl","args":["ab",".leading"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vab/.leading"}
+{"fn":"githubUrl","args":["aße","straße"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va%C3%9Fe/stra%C3%9Fe"}
+{"fn":"githubUrl","args":["ns:key.path","hello world"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vns%3Akey.path/hello%20world"}
+{"fn":"githubUrl","args":["ab",":"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vab/%3A"}
+{"fn":"githubUrl","args":["a","é"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va/e%CC%81"}
+{"fn":"githubUrl","args":["İstanbul","a:b:c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C4%B0stanbul/a%3Ab%3Ac"}
+{"fn":"githubUrl","args":["line1\nline2","ΣΊΣΥΦΟΣ"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vline1%0Aline2/%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3"}
+{"fn":"githubUrl","args":["src/a/b.tssrc/a/b.ts",":"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vsrc%2Fa%2Fb.tssrc%2Fa%2Fb.ts/%3A"}
+{"fn":"githubUrl","args":["key_name-1HELLO","ΣΊΣΥΦΟΣ"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vkey_name-1HELLO/%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3"}
+{"fn":"githubUrl","args":["  padded  ","ünïcödé"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%20%20padded%20%20/%C3%BCn%C3%AFc%C3%B6d%C3%A9"}
+{"fn":"githubUrl","args":["ΣΊΣΥΦΟΣ","ΥΦΟ"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3/%CE%A5%CE%A6%CE%9F"}
+{"fn":"githubUrl","args":["ΣΊΣΥΦΟΣ","a..btab\tseparated"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3/a..btab%09separated"}
+{"fn":"githubUrl","args":["me-1","key_name-1"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vme-1/key_name-1"}
+{"fn":"githubUrl","args":["́","é"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%CC%81/e%CC%81"}
+{"fn":"githubUrl","args":["./x/**/*.jsontrailing.","ntr"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v.%2Fx%2F**%2F*.jsontrailing./ntr"}
+{"fn":"githubUrl","args":["ünïcödé","src/a/b.ts"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C3%BCn%C3%AFc%C3%B6d%C3%A9/src%2Fa%2Fb.ts"}
+{"fn":"githubUrl","args":["a..b","straßens:key.path"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va..b/stra%C3%9Fens%3Akey.path"}
+{"fn":"githubUrl","args":["B","éab"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vB/e%CC%81ab"}
+{"fn":"githubUrl","args":["ünïcödé",":"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C3%BCn%C3%AFc%C3%B6d%C3%A9/%3A"}
+{"fn":"githubUrl","args":[" WOR","hello world"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%20WOR/hello%20world"}
+{"fn":"githubUrl","args":["İstanbul","trailing.tab\tseparated"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C4%B0stanbul/trailing.tab%09separated"}
+{"fn":"githubUrl","args":["trailing.","src/a/b.tsa"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vtrailing./src%2Fa%2Fb.tsa"}
+{"fn":"githubUrl","args":["a.b.c","hello world"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va.b.c/hello%20world"}
+{"fn":"githubUrl","args":["trailing.","key_name-1"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vtrailing./key_name-1"}
+{"fn":"githubUrl","args":[".leading","a:b:c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v.leading/a%3Ab%3Ac"}
+{"fn":"githubUrl","args":["ns:key.pathline1\nline2","a.b.c"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vns%3Akey.pathline1%0Aline2/a.b.c"}
+{"fn":"githubUrl","args":["İstanbul","nbu"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C4%B0stanbul/nbu"}
+{"fn":"githubUrl","args":["a","./x/**/*.jsonΣΊΣΥΦΟΣ"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va/.%2Fx%2F**%2F*.json%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3"}
+{"fn":"githubUrl","args":["./x/**/*.json","日本語のテキスト"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v.%2Fx%2F**%2F*.json/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88"}
+{"fn":"githubUrl","args":["hello world","akey_name-1"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vhello%20world/akey_name-1"}
+{"fn":"githubUrl","args":["hello world","ns:key.path"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vhello%20world/ns%3Akey.path"}
+{"fn":"githubUrl","args":["a:b:c","a"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va%3Ab%3Ac/a"}
+{"fn":"githubUrl","args":[".jso","./x/**/*.json"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v.jso/.%2Fx%2F**%2F*.json"}
+{"fn":"githubUrl","args":["İstanbul","u"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C4%B0stanbul/u"}
+{"fn":"githubUrl","args":["./x/**/*.jsoné","ns:key.path"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v.%2Fx%2F**%2F*.jsone%CC%81/ns%3Akey.path"}
+{"fn":"githubUrl","args":["abc","﻿bom"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vabc/%EF%BB%BFbom"}
+{"fn":"githubUrl","args":["a:b:ca","hello world"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va%3Ab%3Aca/hello%20world"}
+{"fn":"githubUrl","args":["日本語のテキスト","src/a/b.tsHELLO"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88/src%2Fa%2Fb.tsHELLO"}
+{"fn":"githubUrl","args":["tab\tseparated","a..b"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vtab%09separated/a..b"}
+{"fn":"githubUrl","args":["","hello"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v/hello"}
+{"fn":"githubUrl","args":["ïcö","ünïcödé"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C3%AFc%C3%B6/%C3%BCn%C3%AFc%C3%B6d%C3%A9"}
+{"fn":"githubUrl","args":["tab\tseparated",".leading"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vtab%09separated/.leading"}
+{"fn":"githubUrl","args":["日本語のテキスト","key_name-1"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88/key_name-1"}
+{"fn":"githubUrl","args":["b","﻿bom"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vb/%EF%BB%BFbom"}
+{"fn":"githubUrl","args":["éΣΊΣΥΦΟΣ","😀"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/ve%CC%81%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3/%F0%9F%98%80"}
+{"fn":"githubUrl","args":["héllo wörld","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vh%C3%A9llo%20w%C3%B6rld/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["👍🏽 thumbs","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%91%8D%F0%9F%8F%BD%20thumbs/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["日本語","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%E6%97%A5%E6%9C%AC%E8%AA%9E/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["é","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/ve%CC%81/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["İstanbul","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C4%B0stanbul/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["straße","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vstra%C3%9Fe/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["ılık ırmak","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C4%B1l%C4%B1k%20%C4%B1rmak/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["👨‍👩‍👧 family","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%91%A8%E2%80%8D%F0%9F%91%A9%E2%80%8D%F0%9F%91%A7%20family/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["a b","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va%C2%A0b/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["ΣΊΣΥΦΟΣ","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["a😀b","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va%F0%9F%98%80b/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["﻿bom","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%EF%BB%BFbom/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["a²b x½ y①","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va%C2%B2b%20x%C2%BD%20y%E2%91%A0/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["aⅠb Ⅻ","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va%E2%85%A0b%20%E2%85%AB/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["a𐐀b 𝐀bc","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va%F0%90%90%80b%20%F0%9D%90%80bc/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["कि ٣٤","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%E0%A4%95%E0%A4%BF%20%D9%A3%D9%A4/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["Iı İi","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vI%C4%B1%20%C4%B0i/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["K K k","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vK%20%E2%84%AA%20k/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["ſ s S","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C5%BF%20s%20S/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["x‍y 👨‍👩‍👧","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vx%E2%80%8Dy%20%F0%9F%91%A8%E2%80%8D%F0%9F%91%A9%E2%80%8D%F0%9F%91%A7/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["a b c　d","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/va%C2%A0b%E2%80%89c%E3%80%80d/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["١٢٣ ٤٥","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%D9%A1%D9%A2%D9%A3%20%D9%A4%D9%A5/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["𝟘𝟙 ²³","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9D%9F%98%F0%9D%9F%99%20%C2%B2%C2%B3/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["snake_case foo-bar o'neil","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vsnake_case%20foo-bar%20o'neil/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["ǅungla Ǆ","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%C7%85ungla%20%C7%84/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["one\r\ntwo threefour","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vone%0D%0Atwo%E2%80%A8three%C2%85four/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["café café","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/vcafe%CC%81%20caf%C3%A9/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["ΣΑΣ σας ς","日本語のテキスト:"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%CE%A3%CE%91%CE%A3%20%CF%83%CE%B1%CF%82%20%CF%82/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%3A"}
+{"fn":"githubUrl","args":["😀","héllo wörld"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/h%C3%A9llo%20w%C3%B6rld"}
+{"fn":"githubUrl","args":["😀","👍🏽 thumbs"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/%F0%9F%91%8D%F0%9F%8F%BD%20thumbs"}
+{"fn":"githubUrl","args":["😀","日本語"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/%E6%97%A5%E6%9C%AC%E8%AA%9E"}
+{"fn":"githubUrl","args":["😀",""],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/"}
+{"fn":"githubUrl","args":["😀","é"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/e%CC%81"}
+{"fn":"githubUrl","args":["😀","İstanbul"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/%C4%B0stanbul"}
+{"fn":"githubUrl","args":["😀","straße"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/stra%C3%9Fe"}
+{"fn":"githubUrl","args":["😀","ılık ırmak"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/%C4%B1l%C4%B1k%20%C4%B1rmak"}
+{"fn":"githubUrl","args":["😀","👨‍👩‍👧 family"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/%F0%9F%91%A8%E2%80%8D%F0%9F%91%A9%E2%80%8D%F0%9F%91%A7%20family"}
+{"fn":"githubUrl","args":["😀","a b"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/a%C2%A0b"}
+{"fn":"githubUrl","args":["😀","ΣΊΣΥΦΟΣ"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3"}
+{"fn":"githubUrl","args":["😀","a😀b"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/a%F0%9F%98%80b"}
+{"fn":"githubUrl","args":["😀","﻿bom"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/%EF%BB%BFbom"}
+{"fn":"githubUrl","args":["😀","a²b x½ y①"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/a%C2%B2b%20x%C2%BD%20y%E2%91%A0"}
+{"fn":"githubUrl","args":["😀","aⅠb Ⅻ"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/a%E2%85%A0b%20%E2%85%AB"}
+{"fn":"githubUrl","args":["😀","a𐐀b 𝐀bc"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/a%F0%90%90%80b%20%F0%9D%90%80bc"}
+{"fn":"githubUrl","args":["😀","कि ٣٤"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/%E0%A4%95%E0%A4%BF%20%D9%A3%D9%A4"}
+{"fn":"githubUrl","args":["😀","Iı İi"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/I%C4%B1%20%C4%B0i"}
+{"fn":"githubUrl","args":["😀","K K k"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/K%20%E2%84%AA%20k"}
+{"fn":"githubUrl","args":["😀","ſ s S"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/%C5%BF%20s%20S"}
+{"fn":"githubUrl","args":["😀","x‍y 👨‍👩‍👧"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/x%E2%80%8Dy%20%F0%9F%91%A8%E2%80%8D%F0%9F%91%A9%E2%80%8D%F0%9F%91%A7"}
+{"fn":"githubUrl","args":["😀","a b c　d"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/a%C2%A0b%E2%80%89c%E3%80%80d"}
+{"fn":"githubUrl","args":["😀","١٢٣ ٤٥"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/%D9%A1%D9%A2%D9%A3%20%D9%A4%D9%A5"}
+{"fn":"githubUrl","args":["😀","𝟘𝟙 ²³"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/%F0%9D%9F%98%F0%9D%9F%99%20%C2%B2%C2%B3"}
+{"fn":"githubUrl","args":["😀","snake_case foo-bar o'neil"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/snake_case%20foo-bar%20o'neil"}
+{"fn":"githubUrl","args":["😀","ǅungla Ǆ"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/%C7%85ungla%20%C7%84"}
+{"fn":"githubUrl","args":["😀","one\r\ntwo threefour"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/one%0D%0Atwo%E2%80%A8three%C2%85four"}
+{"fn":"githubUrl","args":["😀","café café"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/cafe%CC%81%20caf%C3%A9"}
+{"fn":"githubUrl","args":["😀","ΣΑΣ σας ς"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v%F0%9F%98%80/%CE%A3%CE%91%CE%A3%20%CF%83%CE%B1%CF%82%20%CF%82"}
+{"fn":"countryOf","args":["x"],"ok":null}
+{"fn":"countryOf","args":[true],"ok":null}
+{"fn":"countryOf","args":[{}],"ok":null}
+{"fn":"countryOf","args":[0],"ok":null}
+{"fn":"countryOf","args":[{"a":{"b":"c"}}],"ok":null}
+{"fn":"countryOf","args":[null],"error":"Cannot read properties of null (reading 'cf')"}
+{"fn":"countryOf","args":[["a",1]],"ok":null}
+{"fn":"countryOf","args":[[]],"ok":null}
+{"fn":"countryOf","args":[{"a":"b"}],"ok":null}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"ünïcödé",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"ΣΊΣΥΦΟΣ"},{"id":"github","url":"a"},{"id":"global","url":"helloa..b"}],{"$undefined":true},{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[{"a":{"b":"c"}},{"$undefined":true},"Hello Worldabc"],"error":"routes.some is not a function"}
+{"fn":"pickRoute","args":[[],{"$undefined":true},"a..b"],"ok":"global"}
+{"fn":"pickRoute","args":[true,"a:b:cns:key.path",":"],"error":"routes.some is not a function"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"tab\tseparated"}],".leadingsrc/a/b.ts","a..b"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"src/a/b.ts"},{"id":"cn","url":"abc"},{"id":"cn","url":"  padded  "}],"ünïcödé","src/a/b.tsa😀b😀c"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"abc"}],{"$undefined":true},"日本語のテキストΣΊΣΥΦΟΣ"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"ünïcödé"},{"id":"github","url":"Hello World"}],"a..b","ΣΊΣΥΦΟΣ"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"﻿bom"},{"id":"github","url":"HELLO"}],":",".leading"],"ok":"global"}
+{"fn":"pickRoute","args":[{"a":{"b":"c"}},{"$undefined":true},"ab"],"error":"routes.some is not a function"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"tab\tseparated"},{"id":"global","url":".leading"},{"id":"github","url":"😀"}],"LLO WORL","hello world  padded  "],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"hello world"},{"id":"cn","url":"a:b:c"}],"İstanbul","tab\tseparated"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"key_name-1"},{"id":"github","url":"a:b:c"},{"id":"global","url":"straße😀"}],"key_name-1","abc"],"ok":"global"}
+{"fn":"pickRoute","args":[[]],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"tab\tseparated"},{"id":"github","url":"straßea.b.c"}],"a😀b😀cabc","hello world"],"ok":"global"}
+{"fn":"pickRoute","args":[null,"a.b.ctrailing.","lin"],"error":"Cannot read properties of null (reading 'some')"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"a.b.cHello World"},{"id":"cn","url":"./x/**/*.jsonhello world"}],{"$undefined":true},"İstanbultrailing."],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"Hello World"},{"id":"github","url":"src/a/b.ts"}],"ΣΊΣΥΦΟΣ","hello world./x/**/*.json"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"😀"},{"id":"global","url":"straße"}],{"$undefined":true},"  padded  "],"ok":"global"}
+{"fn":"pickRoute","args":["x","X"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"Hello World"},{"id":"github","url":"key_name-1"},{"id":"cn","url":"éhello"}],"abstraße",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[],"a","a"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"key_name-1"},{"id":"cn","url":"a"}],"c","abc"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"é"}],"emoji 👍🏽 mixkey_name-1"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"a..bΣΊΣΥΦΟΣ"}],"ns:key.pathns:key.path","😀"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"tab\tseparatedΣΊΣΥΦΟΣ"},{"id":"global","url":"src/a/b.ts"},{"id":"cn","url":"a:b:c"}],"{name} has {count} items","日本語のテキスト"],"ok":"global"}
+{"fn":"pickRoute","args":[[],{"$undefined":true},"a.b.c"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"./x/**/*.json"},{"id":"global","url":"ab"}],"😀日本語のテキスト",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"日本語のテキスト"},{"id":"global","url":"straße"}],"😀"],"ok":"global"}
+{"fn":"pickRoute","args":[{},"trailing.","😀"],"error":"routes.some is not a function"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"a.b.c"}]," 👍🏽 mix",":emoji 👍🏽 mix"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"İstanbul"},{"id":"github","url":"ab"}],"{name} has {count} items",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[],"😀B","a😀b😀cHello World"],"ok":"global"}
+{"fn":"pickRoute","args":[[],{"$undefined":true},"😀"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"./x/**/*.json"}],"İstanbul","İSTANB"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"abc.leading"},{"id":"github","url":"日本語のテキスト"}],"a:b:ca..b",""],"ok":"global"}
+{"fn":"pickRoute","args":[[],"./x/**/*.json","hello world"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"﻿bom"}],"a","😀"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"src/a/b.ts"}],":"],"ok":"global"}
+{"fn":"pickRoute","args":[{"a":"b"},"HELLO","日本語のテキスト"],"error":"routes.some is not a function"}
+{"fn":"pickRoute","args":[[],":"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":":"},{"id":"cn","url":"line1\nline2"}],{"$undefined":true},".leading"],"ok":"global"}
+{"fn":"pickRoute","args":[[],":","ΣΊΣΥΦΟΣ"],"ok":"global"}
+{"fn":"pickRoute","args":[[],{"$undefined":true},"ΣΊΣΥΦΟΣ"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"a😀b😀c"}],"line1\nline2",".leading"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"trailing."}],{"$undefined":true},{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[],"key_name-1a..b","ab"],"ok":"global"}
+{"fn":"pickRoute","args":[{},"İstanbul","İST"],"error":"routes.some is not a function"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"tab\tseparated"},{"id":"github","url":"key_name-1"},{"id":"cn","url":".leading"}],{"$undefined":true},"a"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"日本語のテキスト"}],"İstanbul","B"],"ok":"global"}
+{"fn":"pickRoute","args":[true,"日本語のテキストünïcödé",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"Hello World{name} has {count} items"},{"id":"github","url":"  padded  "},{"id":"cn","url":"é"}],{"$undefined":true},"./x/**/*.json"],"ok":"global"}
+{"fn":"pickRoute","args":[[],"hellohello",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[],"﻿bom","aabc"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"HELLO"},{"id":"github","url":"ns:key.path"},{"id":"global","url":"hello worldhello"}],"a..b",":"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"aab"},{"id":"cn","url":""}],"trailing.ns:key.path"],"ok":"global"}
+{"fn":"pickRoute","args":[[],{"$undefined":true},"src/a/b.tsabc"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"  padded  "},{"id":"github","url":"trailing../x/**/*.json"}],"ünïcödé","  padded  "],"ok":"global"}
+{"fn":"pickRoute","args":[true,{"$undefined":true},"straße"],"error":"routes.some is not a function"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"key_name-1"},{"id":"cn","url":"src/a/b.ts"},{"id":"github","url":"a"}],"HELLO😀","a..b"],"ok":"global"}
+{"fn":"pickRoute","args":[[],"s","src/a/b.ts"],"ok":"global"}
+{"fn":"pickRoute","args":[{"a":"b"},{"$undefined":true},"straße"],"error":"routes.some is not a function"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"HELLOa..b"}],"./x/**/*.jsonİstanbul","a.b.c"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"ünïcödé"},{"id":"github","url":"ünïcödé"},{"id":"github","url":"line1\nline2"}],"d","tab\tseparated"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":".leading"}],"","{name} has {count} itemsa😀b😀c"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"  padded  "}],"a",".leading"],"ok":"global"}
+{"fn":"pickRoute","args":[[],"HELLO"],"ok":"global"}
+{"fn":"pickRoute","args":[[],"line1\nline2a😀b😀c","emoji 👍🏽 mixİstanbul"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"abc"},{"id":"github","url":"Hello Worldhello"},{"id":"global","url":""}],":","key_name-1"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"hello"},{"id":"github","url":"hello world"},{"id":"cn","url":"  padded  "}],"a😀b😀c","﻿bom"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"a..b"},{"id":"global","url":"trailing."}],{"$undefined":true},"trailing."],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"ab"}],":","abc"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"﻿bom"}],"{name} has {count} items","src/a/b.ts﻿bom"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"line1\nline2"},{"id":"cn","url":":ΣΊΣΥΦΟΣ"},{"id":"github","url":"line1\nline2"}],"ab","helloa😀b😀c"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"a:b:c:"}],"﻿bom","./x/**/*.json日本語のテキスト"],"ok":"global"}
+{"fn":"pickRoute","args":[[],{"$undefined":true},"./x/**/*.json"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"a😀b😀c"},{"id":"cn","url":"./x/**/*.json"},{"id":"github","url":"abchello"}],"﻿bom","ΣΊΣΥΦΟΣ日本語のテキスト"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"emoji 👍🏽 mix"},{"id":"cn","url":"{name} has {count} items"},{"id":"github","url":"helloline1\nline2"}],"a.b.c","a:b:c"],"ok":"global"}
+{"fn":"pickRoute","args":[["a",1],"c/a/b.","src/a/b.ts"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"日本語のテキスト"}],"key_name-1hello","日本語のテキスト"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"tab\tseparatedns:key.path"}],{"$undefined":true},"ab"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"a.b.cHello World"}],{"$undefined":true},{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[],"src/a/b.tsabc","日本語のテキスト"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":""},{"id":"global","url":""},{"id":"cn","url":"  padded  emoji 👍🏽 mix"}],"src/a/b.tsemoji 👍🏽 mix","a😀b😀c"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"hello"},{"id":"global","url":"ΣΊΣΥΦΟΣ"},{"id":"github","url":".leading"}],"trail","trailing."],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"é😀"},{"id":"cn","url":":"}],"a:b:c","a"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"line1\nline2"},{"id":"github","url":"trailing."},{"id":"cn","url":"ab"}],".leading"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ünïcödé"},{"id":"github","url":"﻿bom"}],{"$undefined":true},"hello world"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"src/a/b.ts"},{"id":"github","url":"a😀b😀cab"},{"id":"global","url":"{name} has {count} items"}],"HELLO","L"],"ok":"global"}
+{"fn":"pickRoute","args":[[],"line1\nline2"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"a..b"},{"id":"global","url":"﻿bomé"},{"id":"cn","url":"  padded  "}],"日本語のテキスト","😀"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":""},{"id":"cn","url":"trailing."}],"hello world",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"a.b.c"},{"id":"cn","url":"Hello World"},{"id":"github","url":"abca..b"}],"ΣΊΣΥΦΟΣ"],"ok":"global"}
+{"fn":"pickRoute","args":[[],"hello world",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"a..bns:key.path"}],"has {c","{name} has {count} items"],"ok":"global"}
+{"fn":"pickRoute","args":[[],"a..b"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"İstanbula😀b😀c"}],"trailing.a:b:c","ing.a:b"],"ok":"global"}
+{"fn":"pickRoute","args":[{"a":{"b":"c"}},{"$undefined":true},".leading"],"error":"routes.some is not a function"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"İstanbul"},{"id":"github","url":"hello"},{"id":"github","url":"﻿bom"}],"a.b.c"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"Hello World"},{"id":"cn","url":"straße"}],"é"],"ok":"global"}
+{"fn":"pickRoute","args":[["a",1],"a.b.c"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"./x/**/*.json"},{"id":"cn","url":"ünïcödé"},{"id":"cn","url":"straße"}],"HELLO"],"ok":"global"}
+{"fn":"pickRoute","args":[[],":","  padded  "],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"a.b.c"},{"id":"github","url":"ab"}],"😀","abchello"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"a..b"},{"id":"global","url":"Hello Worldab"},{"id":"global","url":"{name} has {count} items"}],"tab\tseparated"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"key_name-1hello world"},{"id":"github","url":"tab\tseparated"}],"hello world"," world"],"ok":"global"}
+{"fn":"pickRoute","args":[[],"ΣΊΣΥΦΟΣ",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"line1\nline2"},{"id":"cn","url":"é"},{"id":"github","url":"a:b:c"}],"hello","src/a/b.ts"],"ok":"global"}
+{"fn":"pickRoute","args":[["a",1],"key_name-1","a:b:c"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"key_name-1"},{"id":"github","url":"a:b:c"}],"﻿bom",":İstanbul"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"日本語のテキスト"}],"hello world","{name} has {count} items"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"﻿bom"},{"id":"github","url":"İstanbul"}],"straße"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"emoji 👍🏽 mix"}],"  PAD","  padded  "],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"straße"},{"id":"global","url":"a.b.c"},{"id":"cn","url":"ns:key.path"}],"src/a/b.tstab\tseparated","tab\tseparated"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":".leading"},{"id":"global","url":"tab\tseparated"}],"./x/**/*.json","**/"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"ab"},{"id":"github","url":"trailing."},{"id":"global","url":"emoji 👍🏽 mix"}],"","  padded  hello"],"ok":"global"}
+{"fn":"pickRoute","args":[{"a":"b"},{"$undefined":true},"ΣΊΣΥΦΟΣ"],"error":"routes.some is not a function"}
+{"fn":"pickRoute","args":[[],"a..b","./x/**/*.json"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"./x/**/*.json"}],"ünïcödé"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":".leading"}],"a","a"],"ok":"global"}
+{"fn":"pickRoute","args":[["a",1],{"$undefined":true},"ns:key.path"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"tab\tseparated"},{"id":"cn","url":"é"},{"id":"cn","url":"İstanbulHello World"}],{"$undefined":true},"İstanbul"],"ok":"global"}
+{"fn":"pickRoute","args":[null,"ünïcödéHello World"],"ok":"global"}
+{"fn":"pickRoute","args":[0],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"trailing."}],"HELLO","ab"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"a😀b😀c"},{"id":"cn","url":"{name} has {count} items"},{"id":"cn","url":"line1\nline2"}],"日本語のテキスト",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"abca😀b😀c"},{"id":"cn","url":"trailing."}],"ΣΊΣΥΦΟΣa","a😀b😀c"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"key_name-1"},{"id":"github","url":"Hello World"}],"O","abc﻿bom"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"é"},{"id":"cn","url":"a.b.c"}],"ab","emoji 👍🏽 mix"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"trailing.ünïcödé"}],{"$undefined":true},{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ab"}],"Hello World","hello world"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"ünïcödé"}],"a😀b😀c{name} has {count} items",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[],"line1\nline2","straßeΣΊΣΥΦΟΣ"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.path./x/**/*.json"},{"id":"cn","url":".leadingΣΊΣΥΦΟΣ"}],"ΣΊΣΥΦΟΣ"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"tab\tseparated"},{"id":"github","url":"line1\nline2"},{"id":"global","url":"straße"}],{"$undefined":true},"😀"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":".leading"}]],"ok":"global"}
+{"fn":"pickRoute","args":[[],{"$undefined":true},"  padded  "],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"emoji 👍🏽 mix"},{"id":"cn","url":"日本語のテキスト"},{"id":"github","url":"a😀b😀c"}],"Hello World","lo Worl"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"HELLO"}],{"$undefined":true},"ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"{name} has {count} items"},{"id":"cn","url":"ab"}]],"ok":"global"}
+{"fn":"pickRoute","args":[[],"abc","ab"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"﻿bom"}],"{name} has {count} items",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.path"},{"id":"github","url":"abcΣΊΣΥΦΟΣ"}],"  padded  ","./x/**/*.json"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":""}],"a😀b😀c"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"straße"},{"id":"cn","url":""}],"tab\tseparated",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"src/a/b.ts./x/**/*.json"}],"hello","straße"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"a😀b😀c"}],"ab","src/a/b.ts"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"a"},{"id":"github","url":"ΣΊΣΥΦΟΣ"},{"id":"global","url":"ab:"}],"","a:b:c"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"{name} has {count} items"}],{"$undefined":true},"ns:key.path"],"ok":"global"}
+{"fn":"pickRoute","args":[[],"ns:key.path日本語のテキスト",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"key_name-1"},{"id":"cn","url":"a"}],"é"],"ok":"global"}
+{"fn":"pickRoute","args":[[],"﻿bomab","BO"],"ok":"global"}
+{"fn":"pickRoute","args":[[],{"$undefined":true},"./x/**/*.jsonhello world"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"abcHello World"},{"id":"github","url":"key_name-1"}],{"$undefined":true},"a"],"ok":"global"}
+{"fn":"pickRoute","args":[[],"HELLO",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"emoji 👍🏽 mix"},{"id":"cn","url":"line1\nline2"},{"id":"global","url":""}],"ABC","abc"],"ok":"global"}
+{"fn":"pickRoute","args":[true,"ünïcödé","src/a/b.ts"],"error":"routes.some is not a function"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"{name} has {count} items"}],"{name} has {count} items","a"],"ok":"global"}
+{"fn":"pickRoute","args":[null,{"$undefined":true},"abc"],"error":"Cannot read properties of null (reading 'some')"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"line1\nline2ab"},{"id":"cn","url":"ns:key.path"}],"hello","src/a/b.ts"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"src/a/b.ts"}],{"$undefined":true},"straße"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":":"}],"hello world",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"trailing."},{"id":"github","url":"é"},{"id":"cn","url":":"}],"a:b:c","c"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"日本語のテキスト"},{"id":"global","url":"Hello World"},{"id":"github","url":"trailing."}],"hello","a..b"],"ok":"global"}
+{"fn":"pickRoute","args":[[],"hello worlda.b.c","key_name-1"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"src/a/b.ts"}],"{name} has {count} items日本語のテキスト"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"HELLO"},{"id":"global","url":"a😀b😀c"}],"ΣΊΣΥΦΟΣ","😀"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"😀"}],"  padded  trailing.","HELLO"],"ok":"global"}
+{"fn":"pickRoute","args":[[],"a{name} has {count} items"],"ok":"global"}
+{"fn":"pickRoute","args":[[],"abc",""],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"a:b:c"},{"id":"github","url":"hello"},{"id":"github","url":"日本語のテキスト"}],"HELLOhello","./x/**/*.json"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"a.b.c"},{"id":"global","url":"emoji 👍🏽 mix"},{"id":"github","url":"Hello World"}],{"$undefined":true},"hello worldé"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"tab\tseparated"},{"id":"global","url":"key_name-1"}],"é","ns:key.path"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"src/a/b.ts"},{"id":"cn","url":"a:b:c"},{"id":"global","url":"emoji 👍🏽 mix"}],".leading日本語のテキスト"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ΣΊΣΥΦΟΣ"},{"id":"github","url":"./x/**/*.json"}],"  padded  ns:key.path","straße"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"abc"},{"id":"global","url":"ésrc/a/b.ts"},{"id":"github","url":".leading"}],"abcabc","tab\tseparated"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":""},{"id":"github","url":"﻿bom"},{"id":"github","url":"ns:key.path"}],"İstanbul﻿bom","{name} has {count} items"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"HELLO  padded  "}],"日本語のテキスト"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"a"},{"id":"github","url":"日本語のテキストstraße"},{"id":"cn","url":"src/a/b.ts"}],{"$undefined":true},"﻿bom"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"trailing."},{"id":"github","url":"é"},{"id":"cn","url":"akey_name-1"}],"abc","hello"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"./x/**/*.json"},{"id":"cn","url":"a.b.c"},{"id":"cn","url":"a:b:c"}],"trailing."],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"日本語のテキストkey_name-1"}],"Hello World  padded  ","ΣΊΣΥΦΟΣ.leading"],"ok":"global"}
+{"fn":"pickRoute","args":[[],"Hello Worlda..b","trailing."],"ok":"global"}
+{"fn":"pickRoute","args":[{"a":"b"},{"$undefined":true},{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"😀"}],"a..b",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"a:b:c"}],"a:b:c","😀"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"ab"}],"İstanbul","emoji 👍🏽 mix"],"ok":"global"}
+{"fn":"pickRoute","args":[[],"emoji 👍🏽 mix",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[],"{name} has {count} items","a.b.c😀"],"ok":"global"}
+{"fn":"pickRoute","args":[[],"abc","src/a/b.ts"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"trailing."},{"id":"github","url":"trailing."},{"id":"global","url":"abc"}],"ns:key.path",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[null,".leading",".leading"],"error":"Cannot read properties of null (reading 'some')"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"İstanbul{name} has {count} items"},{"id":"global","url":"./x/**/*.json"}],"src/a/b.ts",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":""},{"id":"github","url":"a.b.c"}],".leading","{name} has {count} itemskey_name-1"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"日本語のテキスト"}],{"$undefined":true},{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"global","url":"Hello World"}],"key_name-1",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[],{"$undefined":true},{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[],"{name} has {count} items","ünïcödé"],"ok":"global"}
+{"fn":"pickRoute","args":[[],"{COUNT} ITEM","{name} has {count} items"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],{"$undefined":true},{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"héllo wörld",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"👍🏽 thumbs",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"日本語",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"é",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"İstanbul",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"straße",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"ılık ırmak",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"👨‍👩‍👧 family",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"a b",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"ΣΊΣΥΦΟΣ",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"a😀b",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"﻿bom",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"a²b x½ y①",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"aⅠb Ⅻ",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"a𐐀b 𝐀bc",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"कि ٣٤",{"$undefined":true}],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"ünïcödé","héllo wörld"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"ünïcödé","👍🏽 thumbs"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"ünïcödé","日本語"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"ünïcödé",""],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"ünïcödé","é"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"ünïcödé","İstanbul"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"ünïcödé","straße"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"ünïcödé","ılık ırmak"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"ünïcödé","👨‍👩‍👧 family"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"ünïcödé","a b"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"ünïcödé","ΣΊΣΥΦΟΣ"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"ünïcödé","a😀b"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"ünïcödé","﻿bom"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"ünïcödé","a²b x½ y①"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"ünïcödé","aⅠb Ⅻ"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"ünïcödé","a𐐀b 𝐀bc"],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"github","url":"ns:key.pathtab\tseparated"},{"id":"github","url":"abc"}],"ünïcödé","कि ٣٤"],"ok":"global"}
+{"fn":"parseRoutes","args":[["cn","github","unknown"]],"ok":["cn","global","github"]}
+{"fn":"parseRoutes","args":[null],"ok":["global"]}
+{"fn":"githubUrl","args":["1.0.0","dsh-go.apk"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.0.0/dsh-go.apk"}
+{"fn":"githubUrl","args":["1.0.0+1","dsh go.apk"],"ok":"https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.0.0%2B1/dsh%20go.apk"}
+{"fn":"countryOf","args":[{"cf":{"country":"cn"}}],"ok":"CN"}
+{"fn":"countryOf","args":[{"cf":{"country":"us"}}],"ok":"US"}
+{"fn":"countryOf","args":[{"cf":{"country":"123"}}],"ok":null}
+{"fn":"countryOf","args":[{}],"ok":null}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"https://cn/a"},{"id":"global","url":"https://g/a"}],"CN",null],"ok":"cn"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"https://cn/a"},{"id":"global","url":"https://g/a"}],"US",null],"ok":"global"}
+{"fn":"pickRoute","args":[[{"id":"cn","url":"https://cn/a"},{"id":"global","url":"https://g/a"}],"CN","global"],"ok":"global"}

@@ -27,11 +27,12 @@
 - [ ] `runtime/bridge/dsh-go-bridge/lib/` (open)
 
 ## Wave 3: `services/share-worker` (TS/JS, `rust-anything`)
-- [ ] `services/share-worker/src/ids.ts` (`start_here`, open)
+- [x] `services/share-worker/src/ids.ts` (`start_here`, done — `share-worker-ids-rs`, gate passed 671/671)
+- [x] `services/share-worker/src/routes.ts` (done — `share-worker-routes-rs`, gate passed 525/525)
 - [ ] `services/share-worker/src/workshop-archive.ts` (`start_here`, open)
 - [ ] `services/share-worker/src/workshop-preview.ts` (`start_here`, open)
-- [ ] `services/share-worker/src/workshop-png.ts` (`start_here`, open)
-- [ ] `services/share-worker/src/workshop-image.ts` (`start_here`, open)
+- [ ] `services/share-worker/src/workshop-png.ts` (`start_here`, deferred — `Uint8Array.buffer` / `DataView` binary boundary)
+- [ ] `services/share-worker/src/workshop-image.ts` (`start_here`, deferred — `Uint8Array.buffer` / `DataView` binary boundary)
 - [ ] Remaining `services/share-worker` units (open)
 
 ## Wave 4: Core Client & Remote Transport (Manual Rust rewrite from Dart)

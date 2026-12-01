@@ -1,0 +1,14 @@
+{"fn":"parseTtl","args":[null]}
+{"fn":"parseTtl","args":[""]}
+{"fn":"parseTtl","args":["7d"]}
+{"fn":"parseTtl","args":["30d"]}
+{"fn":"parseTtl","args":["forever"]}
+{"fn":"parseTtl","args":["1d"]}
+{"fn":"tierOfId","args":["0123456789"]}
+{"fn":"tierOfId","args":["K123456789"]}
+{"fn":"tierOfId","args":["e123456789"]}
+{"fn":"tierOfId","args":["bad"]}
+{"fn":"objectKey","args":["0123456789"]}
+{"fn":"objectKey","args":["K123456789"]}
+{"fn":"objectKey","args":["e123456789"]}
+{"fn":"objectKey","args":["bad"]}

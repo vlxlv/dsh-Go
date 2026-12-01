@@ -1,0 +1,85 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/home/ezhang/.gemini/antigravity/scratch/dsh-Go",
+  "unit": "services/share-worker/src/ids.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "share-worker-ids-rs",
+  "exports": [
+    {
+      "name": "parseTtl",
+      "file": "services/share-worker/src/ids.ts",
+      "line": 34,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string | null",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "('7d' | '30d' | 'forever') | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "tierOfId",
+      "file": "services/share-worker/src/ids.ts",
+      "line": 44,
+      "params": [
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Tier | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "objectKey",
+      "file": "services/share-worker/src/ids.ts",
+      "line": 50,
+      "params": [
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "tierOfTtl",
+      "file": "services/share-worker/src/ids.ts",
+      "line": 39,
+      "reason": "returns undefined on invalid union input"
+    },
+    {
+      "name": "newId",
+      "file": "services/share-worker/src/ids.ts",
+      "line": 55,
+      "reason": "non-deterministic crypto.getRandomValues"
+    },
+    {
+      "name": "expiresAt",
+      "file": "services/share-worker/src/ids.ts",
+      "line": 77,
+      "reason": "takes and returns Date class instance"
+    }
+  ]
+}

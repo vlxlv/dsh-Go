@@ -1,0 +1,121 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/home/ezhang/.gemini/antigravity/scratch/dsh-Go",
+  "unit": "services/share-worker/src/routes.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "share-worker-routes-rs",
+  "exports": [
+    {
+      "name": "parseRoutes",
+      "file": "services/share-worker/src/routes.ts",
+      "line": 51,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "('cn' | 'global' | 'github')[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "githubUrl",
+      "file": "services/share-worker/src/routes.ts",
+      "line": 58,
+      "params": [
+        {
+          "name": "version",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "countryOf",
+      "file": "services/share-worker/src/routes.ts",
+      "line": 83,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "Request",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "pickRoute",
+      "file": "services/share-worker/src/routes.ts",
+      "line": 90,
+      "params": [
+        {
+          "name": "routes",
+          "ts_type": "readonly Route[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "country",
+          "ts_type": "string | null",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "requested",
+          "ts_type": "string | null",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "('cn' | 'global' | 'github')",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "cnBase",
+      "file": "services/share-worker/src/routes.ts",
+      "line": 46,
+      "reason": "uses `Env`, which has function members"
+    },
+    {
+      "name": "dlUrl",
+      "file": "services/share-worker/src/routes.ts",
+      "line": 63,
+      "reason": "uses `Env`, which has function members"
+    },
+    {
+      "name": "routesFor",
+      "file": "services/share-worker/src/routes.ts",
+      "line": 69,
+      "reason": "uses `Env`, which has function members"
+    }
+  ]
+}
