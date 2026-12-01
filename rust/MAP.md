@@ -10,5 +10,5 @@
 ## Milestones & Remaining Enhancements
 - [x] Interactive REPL chat mode (`dsh-cli repl`) with `$events/result` approval/question prompts (`--auto-approve`)
 - [x] Workspace, credential, upload (`chat --file`), and local `media` (`parse-header`, `check-ip`) commands
-- [ ] End-to-end HTTP + WebSocket mock-server integration tests (`crates/dsh-client/tests/e2e_mock.rs`)
+- [x] End-to-end HTTP + WebSocket mock-server integration tests (`crates/dsh-client/tests/e2e_mock.rs`)
 - [ ] `dsh-remote` encrypted tunnel carrier (`packages/dsh_remote` inspection & CLI docs)
