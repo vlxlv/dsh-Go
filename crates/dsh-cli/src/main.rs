@@ -75,6 +75,21 @@ enum Commands {
         #[arg(long)]
         auto_approve: bool,
     },
+    /// Run a single prompt headless (reuses latest active session or creates one)
+    Run {
+        prompt: String,
+        #[arg(long)]
+        session_id: Option<String>,
+        /// Working directory when creating a new session
+        #[arg(long)]
+        cwd: Option<String>,
+        /// Attach uploaded file receipt ID(s)
+        #[arg(long = "file")]
+        file_receipts: Vec<String>,
+        /// Auto-approve tool requests while streaming
+        #[arg(long)]
+        auto_approve: bool,
+    },
     /// Cancel an active turn in a session
     Cancel { session_id: String },
     /// List available models
@@ -632,41 +647,37 @@ async fn run(cli: Cli) -> Result<(), String> {
                     .map_err(|e| e.to_string())?;
                 print_value(&json!({ "requestId": req_id, "sessionId": session_id }));
             } else {
-                let mut rx = client
-                    .follow(&session_id)
-                    .await
-                    .map_err(|e| e.to_string())?;
-                let mut stdin_lines = BufReader::new(tokio::io::stdin()).lines();
-                let mut client_id = String::new();
-                let mut sent = false;
-                while let Some(item) = rx.recv().await {
-                    let ev = item.map_err(|e| e.to_string())?;
-                    if let FollowEvent::Ready { client_id: cid } = &ev {
-                        client_id = cid.clone();
-                    }
-                    if let FollowEvent::HostEvent(kind) = &ev {
-                        handle_host_interaction(
-                            &client,
-                            &client_id,
-                            &session_id,
-                            kind,
-                            auto_approve,
-                            &mut stdin_lines,
-                        )
-                        .await;
-                    }
-                    if !sent && matches!(ev, FollowEvent::Snapshot(_)) {
-                        sent = true;
-                        client
-                            .prompt_with_files(&session_id, &prompt, mode.as_wire(), &file_receipts)
-                            .await
-                            .map_err(|e| e.to_string())?;
-                    }
-                    if handle_stream_event(&ev, cli.json) && sent {
-                        break;
-                    }
-                }
+                stream_prompt(
+                    &client,
+                    &session_id,
+                    &prompt,
+                    mode.as_wire(),
+                    &file_receipts,
+                    auto_approve,
+                    cli.json,
+                )
+                .await?;
             }
+        }
+        Commands::Run {
+            prompt,
+            session_id,
+            cwd,
+            file_receipts,
+            auto_approve,
+        } => {
+            let client = load_client(cli.auth_file)?;
+            let sid = resolve_run_session(&client, session_id, cwd).await?;
+            stream_prompt(
+                &client,
+                &sid,
+                &prompt,
+                "queue",
+                &file_receipts,
+                auto_approve,
+                cli.json,
+            )
+            .await?;
         }
         Commands::Cancel { session_id } => {
             let client = load_client(cli.auth_file)?;
@@ -794,6 +805,94 @@ async fn run(cli: Cli) -> Result<(), String> {
     Ok(())
 }
 
+async fn stream_prompt(
+    client: &DshClient,
+    session_id: &str,
+    prompt: &str,
+    mode: &str,
+    file_receipts: &[String],
+    auto_approve: bool,
+    raw_json: bool,
+) -> Result<(), String> {
+    let mut rx = client.follow(session_id).await.map_err(|e| e.to_string())?;
+    let mut stdin_lines = BufReader::new(tokio::io::stdin()).lines();
+    let mut client_id = String::new();
+    let mut sent = false;
+    while let Some(item) = rx.recv().await {
+        let ev = item.map_err(|e| e.to_string())?;
+        if let FollowEvent::Ready { client_id: cid } = &ev {
+            client_id = cid.clone();
+        }
+        if let FollowEvent::HostEvent(kind) = &ev {
+            handle_host_interaction(
+                client,
+                &client_id,
+                session_id,
+                kind,
+                auto_approve,
+                &mut stdin_lines,
+            )
+            .await;
+        }
+        if !sent && matches!(ev, FollowEvent::Snapshot(_)) {
+            sent = true;
+            client
+                .prompt_with_files(session_id, prompt, mode, file_receipts)
+                .await
+                .map_err(|e| e.to_string())?;
+        }
+        if handle_stream_event(&ev, raw_json) && sent {
+            break;
+        }
+    }
+    Ok(())
+}
+
+fn pick_active_session_id(list: &Value) -> Option<String> {
+    list.get("items")
+        .and_then(Value::as_array)?
+        .iter()
+        .filter(|item| item.get("archived").and_then(Value::as_bool) != Some(true))
+        .find_map(|item| {
+            item.get("id")
+                .or_else(|| item.get("sessionId"))
+                .and_then(Value::as_str)
+                .filter(|s| !s.is_empty())
+                .map(str::to_string)
+        })
+}
+
+fn extract_created_session_id(created: &Value) -> Option<String> {
+    created
+        .get("session")
+        .and_then(|s| s.get("id").or_else(|| s.get("sessionId")))
+        .or_else(|| created.get("id"))
+        .or_else(|| created.get("sessionId"))
+        .and_then(Value::as_str)
+        .filter(|s| !s.is_empty())
+        .map(str::to_string)
+}
+
+async fn resolve_run_session(
+    client: &DshClient,
+    session_id: Option<String>,
+    cwd: Option<String>,
+) -> Result<String, String> {
+    if let Some(id) = session_id {
+        return Ok(id);
+    }
+    let list = client.list_sessions().await.map_err(|e| e.to_string())?;
+    if let Some(id) = pick_active_session_id(&list) {
+        return Ok(id);
+    }
+    let created = client
+        .create_session(cwd.as_deref(), None, None)
+        .await
+        .map_err(|e| e.to_string())?;
+    extract_created_session_id(&created)
+        .ok_or_else(|| format!("session/create returned no session id: {created}"))
+}
+
 #[tokio::main]
 async fn main() -> ExitCode {
     let cli = Cli::parse();
@@ -818,5 +917,22 @@ mod tests {
 
         let end = FollowEvent::LogEvent(json!({ "type": "turn/end", "seq": 1 }));
         assert!(handle_stream_event(&end, false));
+    }
+
+    #[test]
+    fn resolves_active_or_created_session_ids() {
+        let list = json!({
+            "items": [
+                { "id": "old-archived", "archived": true },
+                { "id": "active-1", "archived": false }
+            ]
+        });
+        assert_eq!(pick_active_session_id(&list).as_deref(), Some("active-1"));
+
+        let created = json!({ "session": { "id": "new-9" } });
+        assert_eq!(
+            extract_created_session_id(&created).as_deref(),
+            Some("new-9")
+        );
     }
 }

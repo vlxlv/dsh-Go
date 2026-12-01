@@ -33,7 +33,10 @@ dsh-cli sessions list
 3. Chat (one-shot, streaming, interactive REPL, or with uploaded files):
 
 ```bash
-# Single turn with live streaming and automatic tool approval
+# Single headless one-shot turn (reuses latest active session or creates one)
+dsh-cli run "Summarize this workspace" --auto-approve
+
+# Single turn on an explicit session with live streaming and automatic tool approval
 dsh-cli chat <session-id> "Summarize this workspace" --stream --auto-approve
 
 # Upload a file receipt and attach it to a prompt
@@ -66,6 +69,7 @@ Global flags:
 | `history <id> [--through-seq] [--before-seq] [--limit]` | Paginated message history (`session/page`) |
 | `watch <id>` | Stream live session events over `/api/remote.mux` |
 | `repl <id> [--auto-approve]` | Interactive REPL with `$events/result` approvals/questions |
+| `run <prompt> [--session-id] [--cwd] [--file <receipt>] [--auto-approve]` | Headless one-shot prompt (reuses active session or creates one) |
 | `chat <id> <prompt> [--mode queue\|steer] [--file <receipt>] [--stream] [--auto-approve]` | Submit a prompt with optional uploaded files and live streaming |
 | `cancel <id>` | Cancel an active turn |
 | `models` / `use-model <id> <provider> <model> [--effort]` / `providers` | Inspect and switch models/providers |
@@ -96,7 +100,7 @@ Because SSH port-forwarding or direct `dsh web` URLs already cover remote CLI ac
 ## CI & Release
 
 - **Continuous Integration** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)): runs `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, cross-OS `cargo test --workspace` (Linux / macOS / Windows), and a release build smoke test on `rust` branch pushes/PRs.
-- **Release Pipeline** ([`.github/workflows/release.yml`](.github/workflows/release.yml)): triggered by `v*` tags (matching `Cargo.toml` `version`) or `workflow_dispatch`; builds binaries for `x86_64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `aarch64-apple-darwin`, `x86_64-apple-darwin`, and `x86_64-pc-windows-msvc`, generates `SHA256SUMS.txt`, and publishes the GitHub Release via `gh release create`:
+- **Release Pipeline** ([`.github/workflows/release.yml`](.github/workflows/release.yml)): triggered by `v*` tags (matching `Cargo.toml` `version`) or `workflow_dispatch`; builds binaries for `x86_64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-gnu`, `aarch64-linux-android` (Termux / API 30+), `aarch64-apple-darwin`, `x86_64-apple-darwin`, and `x86_64-pc-windows-msvc`, generates `SHA256SUMS.txt`, and publishes the GitHub Release via `gh release create`:
 
 ```bash
 git tag v0.1.0

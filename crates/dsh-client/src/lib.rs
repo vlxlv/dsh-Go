@@ -105,15 +105,35 @@ impl AuthSession {
     }
 
     pub fn save_to(&self, path: &Path) -> Result<()> {
-        if let Some(parent) = path.parent() {
-            std::fs::create_dir_all(parent)?;
-        }
+        let parent = path
+            .parent()
+            .filter(|p| !p.as_os_str().is_empty())
+            .unwrap_or_else(|| Path::new("."));
+        std::fs::create_dir_all(parent)?;
         let body = serde_json::to_string_pretty(self)?;
-        std::fs::write(path, body)?;
-        #[cfg(unix)]
+        let tmp = parent.join(format!(".auth.{}.tmp", Uuid::new_v4()));
         {
-            use std::os::unix::fs::PermissionsExt;
-            let _ = std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600));
+            use std::io::Write;
+            let mut opts = std::fs::OpenOptions::new();
+            opts.write(true).create_new(true);
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::OpenOptionsExt;
+                opts.mode(0o600);
+            }
+            let mut file = opts.open(&tmp)?;
+            if let Err(err) = file
+                .write_all(body.as_bytes())
+                .and_then(|()| file.sync_all())
+            {
+                drop(file);
+                let _ = std::fs::remove_file(&tmp);
+                return Err(err.into());
+            }
+        }
+        if let Err(err) = std::fs::rename(&tmp, path) {
+            let _ = std::fs::remove_file(&tmp);
+            return Err(err.into());
         }
         Ok(())
     }
@@ -713,5 +733,32 @@ mod tests {
             parse_rpc_envelope(&err, "r1", "session/rename"),
             Err(DshError::Remote { .. })
         ));
+    }
+
+    #[test]
+    fn saves_and_loads_auth_atomically() {
+        let dir = std::env::temp_dir().join(format!("dsh-auth-test-{}", Uuid::new_v4()));
+        let path = dir.join("auth.json");
+        let first = AuthSession {
+            base_url: "http://127.0.0.1:3080".into(),
+            cookie_name: "dsh-auth-a".into(),
+            cookie_value: "v1".into(),
+            authority: "127.0.0.1:3080".into(),
+        };
+        first.save_to(&path).unwrap();
+        let updated = AuthSession {
+            cookie_value: "v2".into(),
+            ..first
+        };
+        updated.save_to(&path).unwrap();
+
+        let loaded = AuthSession::load_from(&path).unwrap();
+        assert_eq!(loaded.cookie_value, "v2");
+        let entries: Vec<_> = std::fs::read_dir(&dir)
+            .unwrap()
+            .filter_map(|e| e.ok())
+            .collect();
+        assert_eq!(entries.len(), 1);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }
