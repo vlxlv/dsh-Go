@@ -7,6 +7,7 @@ license.workspace = true
 description = "Pure Rust client for the DeepSeek Harness (dsh web) HTTP/RPC/Mux API"
 
 [dependencies]
+base64 = { workspace = true }
 futures-util = { workspace = true }
 reqwest = { workspace = true }
 serde = { workspace = true }

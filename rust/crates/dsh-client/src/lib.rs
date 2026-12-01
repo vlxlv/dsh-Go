@@ -1,6 +1,9 @@
 //! Pure Rust client for the DeepSeek Harness (`dsh web`) HTTP/RPC/Mux API.
 
+pub mod media;
 pub mod mux;
+
+use base64::Engine as _;
 
 use reqwest::redirect::Policy;
 use serde::{Deserialize, Serialize};
@@ -328,9 +331,26 @@ impl DshClient {
             .await
     }
 
-    /// Submits a text prompt (`session/prompt`) and returns the generated `requestId`.
+    /// Submits a text prompt (`session/prompt`) with optional uploaded file receipts.
     pub async fn prompt(&self, session_id: &str, text: &str, mode: &str) -> Result<String> {
+        self.prompt_with_files(session_id, text, mode, &[]).await
+    }
+
+    pub async fn prompt_with_files(
+        &self,
+        session_id: &str,
+        text: &str,
+        mode: &str,
+        file_receipt_ids: &[String],
+    ) -> Result<String> {
         let request_id = Uuid::new_v4().to_string();
+        let mut content = Vec::new();
+        if !text.is_empty() {
+            content.push(json!({ "type": "text", "text": text }));
+        }
+        for rid in file_receipt_ids {
+            content.push(json!({ "type": "file", "receiptId": rid }));
+        }
         self.rpc(
             "session/prompt",
             json!({
@@ -338,12 +358,100 @@ impl DshClient {
                     "requestId": request_id,
                     "sessionId": session_id,
                     "mode": mode,
-                    "content": [{ "type": "text", "text": text }],
+                    "content": content,
                 }
             }),
         )
         .await?;
         Ok(request_id)
+    }
+
+    pub async fn create_workspace(&self, path: &str) -> Result<Value> {
+        self.rpc("workspace/create", json!({ "request": { "path": path } }))
+            .await
+    }
+
+    pub async fn list_directory(&self, path: Option<&str>) -> Result<Value> {
+        let mut args = Map::new();
+        if let Some(p) = path {
+            args.insert("path".into(), json!(p));
+        }
+        self.rpc("directoryPicker/list", Value::Object(args)).await
+    }
+
+    pub async fn describe_credentials(&self, refs: &[String]) -> Result<Value> {
+        self.rpc("credentials/describe", json!({ "refs": refs }))
+            .await
+    }
+
+    pub async fn set_credential(&self, ref_name: &str, value: &str) -> Result<Value> {
+        self.rpc(
+            "credentials/set",
+            json!({ "ref": ref_name, "value": value }),
+        )
+        .await
+    }
+
+    pub async fn unset_credential(&self, ref_name: &str) -> Result<Value> {
+        self.rpc("credentials/unset", json!({ "ref": ref_name }))
+            .await
+    }
+
+    /// Uploads file bytes via `/api/session/uploadFileBinary`, falling back to `fileUploads/upload` on 404.
+    pub async fn upload_file(
+        &self,
+        session_id: &str,
+        bytes: &[u8],
+        name: Option<&str>,
+    ) -> Result<Value> {
+        let mut url = Url::parse(&format!(
+            "{}/api/session/uploadFileBinary",
+            self.session.base_url
+        ))
+        .map_err(|_| DshError::InvalidLaunchUrl)?;
+        {
+            let mut qp = url.query_pairs_mut();
+            qp.append_pair("sessionId", session_id);
+            if let Some(n) = name {
+                qp.append_pair("name", n);
+            }
+        }
+        let resp = self
+            .http
+            .post(url)
+            .header(reqwest::header::COOKIE, self.session.cookie_header())
+            .header(reqwest::header::CONTENT_TYPE, "application/octet-stream")
+            .body(bytes.to_vec())
+            .send()
+            .await?;
+        let status = resp.status().as_u16();
+        if status == 200 {
+            let decoded: Value = resp.json().await?;
+            if decoded.get("ok").and_then(Value::as_bool) != Some(true) {
+                return Err(DshError::Protocol(
+                    "uploadFileBinary returned ok != true".into(),
+                ));
+            }
+            return Ok(decoded.get("value").cloned().unwrap_or(Value::Null));
+        }
+        if status != 404 {
+            return Err(DshError::HttpStatus {
+                status,
+                endpoint: "session/uploadFileBinary".into(),
+                message: http_status_msg(status, "session/uploadFileBinary", None),
+            });
+        }
+        let encoded = base64::engine::general_purpose::STANDARD.encode(bytes);
+        let mut req = Map::new();
+        req.insert("data".into(), json!(encoded));
+        if let Some(n) = name {
+            req.insert("name".into(), json!(n));
+        }
+        self.rpc(
+            "fileUploads/upload",
+            json!({ "agentId": session_id, "request": Value::Object(req) }),
+        )
+        .await
     }
 
     pub async fn cancel(&self, session_id: &str) -> Result<Value> {

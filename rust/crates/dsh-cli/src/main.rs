@@ -64,6 +64,9 @@ enum Commands {
         prompt: String,
         #[arg(long, value_enum, default_value_t = PromptMode::Queue)]
         mode: PromptMode,
+        /// Attach uploaded file receipt ID(s)
+        #[arg(long = "file")]
+        file_receipts: Vec<String>,
         /// Stream live response over `/api/remote.mux` until the turn ends
         #[arg(long)]
         stream: bool,
@@ -85,12 +88,70 @@ enum Commands {
     },
     /// List configured LLM providers
     Providers,
+    /// Manage workspaces and browse host directories
+    Workspaces {
+        #[command(subcommand)]
+        action: WorkspaceAction,
+    },
+    /// Inspect or update host credentials (`$DSH_HOME/.credentials.yaml`)
+    Credentials {
+        #[command(subcommand)]
+        action: CredentialAction,
+    },
+    /// Upload a local file to a session for prompting
+    Upload {
+        session_id: String,
+        path: PathBuf,
+        #[arg(long)]
+        name: Option<String>,
+    },
+    /// Offline media header and network safety helpers
+    Media {
+        #[command(subcommand)]
+        action: MediaAction,
+    },
     /// Call any Typert Remote RPC endpoint (`POST /api/<endpoint>`)
     Rpc {
         endpoint: String,
         #[arg(long, default_value = "{}")]
         args: String,
     },
+}
+
+#[derive(Subcommand)]
+enum WorkspaceAction {
+    /// Create or register a workspace directory on the Host
+    Create { path: String },
+    /// List a directory on the Host (`directoryPicker/list`)
+    Ls { path: Option<String> },
+}
+
+#[derive(Subcommand)]
+enum CredentialAction {
+    /// Describe credential status (never returns secret values)
+    Describe {
+        #[arg(default_value = "DEEPSEEK_API_KEY")]
+        refs: Vec<String>,
+    },
+    /// Store a provider API key on the Host
+    Set {
+        api_key: String,
+        #[arg(long = "ref", default_value = "DEEPSEEK_API_KEY")]
+        ref_name: String,
+    },
+    /// Remove a stored provider API key on the Host
+    Unset {
+        #[arg(long = "ref", default_value = "DEEPSEEK_API_KEY")]
+        ref_name: String,
+    },
+}
+
+#[derive(Subcommand)]
+enum MediaAction {
+    /// Parse a generation-message header (`〔生成图像/视频 ...〕\nprompt`)
+    ParseHeader { text: String },
+    /// Check whether an IP address is public and routable
+    CheckIp { address: String },
 }
 
 #[derive(Subcommand)]
@@ -558,13 +619,14 @@ async fn run(cli: Cli) -> Result<(), String> {
             session_id,
             prompt,
             mode,
+            file_receipts,
             stream,
             auto_approve,
         } => {
             let client = load_client(cli.auth_file)?;
             if !stream {
                 let req_id = client
-                    .prompt(&session_id, &prompt, mode.as_wire())
+                    .prompt_with_files(&session_id, &prompt, mode.as_wire(), &file_receipts)
                     .await
                     .map_err(|e| e.to_string())?;
                 print_value(&json!({ "requestId": req_id, "sessionId": session_id }));
@@ -595,7 +657,7 @@ async fn run(cli: Cli) -> Result<(), String> {
                     if !sent && matches!(ev, FollowEvent::Snapshot(_)) {
                         sent = true;
                         client
-                            .prompt(&session_id, &prompt, mode.as_wire())
+                            .prompt_with_files(&session_id, &prompt, mode.as_wire(), &file_receipts)
                             .await
                             .map_err(|e| e.to_string())?;
                     }
@@ -636,6 +698,86 @@ async fn run(cli: Cli) -> Result<(), String> {
             let client = load_client(cli.auth_file)?;
             print_value(&client.list_providers().await.map_err(|e| e.to_string())?);
         }
+        Commands::Workspaces { action } => {
+            let client = load_client(cli.auth_file)?;
+            match action {
+                WorkspaceAction::Create { path } => {
+                    print_value(
+                        &client
+                            .create_workspace(&path)
+                            .await
+                            .map_err(|e| e.to_string())?,
+                    );
+                }
+                WorkspaceAction::Ls { path } => {
+                    print_value(
+                        &client
+                            .list_directory(path.as_deref())
+                            .await
+                            .map_err(|e| e.to_string())?,
+                    );
+                }
+            }
+        }
+        Commands::Credentials { action } => {
+            let client = load_client(cli.auth_file)?;
+            match action {
+                CredentialAction::Describe { refs } => {
+                    print_value(
+                        &client
+                            .describe_credentials(&refs)
+                            .await
+                            .map_err(|e| e.to_string())?,
+                    );
+                }
+                CredentialAction::Set { api_key, ref_name } => {
+                    print_value(
+                        &client
+                            .set_credential(&ref_name, &api_key)
+                            .await
+                            .map_err(|e| e.to_string())?,
+                    );
+                }
+                CredentialAction::Unset { ref_name } => {
+                    print_value(
+                        &client
+                            .unset_credential(&ref_name)
+                            .await
+                            .map_err(|e| e.to_string())?,
+                    );
+                }
+            }
+        }
+        Commands::Upload {
+            session_id,
+            path,
+            name,
+        } => {
+            let bytes = std::fs::read(&path)
+                .map_err(|e| format!("failed to read {}: {e}", path.display()))?;
+            let fallback_name = path
+                .file_name()
+                .and_then(|s| s.to_str())
+                .map(str::to_string);
+            let file_name = name.or(fallback_name);
+            let client = load_client(cli.auth_file)?;
+            print_value(
+                &client
+                    .upload_file(&session_id, &bytes, file_name.as_deref())
+                    .await
+                    .map_err(|e| e.to_string())?,
+            );
+        }
+        Commands::Media { action } => match action {
+            MediaAction::ParseHeader { text } => {
+                let parsed = dsh_client::media::parse_generation_message(&text)?;
+                print_value(&json!({ "header": parsed }));
+            }
+            MediaAction::CheckIp { address } => {
+                let public = dsh_client::media::is_public_address(&address);
+                print_value(&json!({ "address": address, "public": public }));
+            }
+        },
         Commands::Rpc { endpoint, args } => {
             let client = load_client(cli.auth_file)?;
             let parsed_args: Value =
