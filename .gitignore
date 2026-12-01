@@ -1,5 +1,6 @@
 # Rust build artifacts & lockfiles
 target/
+Cargo.lock
 **/*.rs.bk
 
 # Local scratch & references
