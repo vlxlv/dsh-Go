@@ -92,4 +92,4 @@ The multi-hop encrypted remote relay/WebRTC transport in `packages/dsh_remote` l
 3. `NoiseIkSession` + `SecureChannel` (`Noise_IK_25519_ChaChaPoly_SHA256`, `DSHF` fragmentation)
 4. `RemoteTunnelCarrier` (`harness.remote.call` / `harness.remote.stream.*`)
 
-Because SSH port-forwarding or direct `dsh web` URLs already cover remote CLI access cleanly, `dsh_remote` is intentionally not bundled into `dsh-cli` yet; if needed later, protocol test vectors live in `../packages/dsh_remote/test/fixtures/`.
+Because SSH port-forwarding or direct `dsh web` URLs already cover remote CLI access cleanly, `dsh_remote` is intentionally not bundled into `dsh-cli` yet; if needed later, protocol reference sources and test vectors are preserved on the `main` branch under `packages/dsh_remote/test/fixtures/`.
