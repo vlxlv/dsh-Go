@@ -1,0 +1,397 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/home/ezhang/.gemini/antigravity/scratch/dsh-Go",
+  "unit": "services/share-worker/src/workshop-common.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "share-worker-common-rs",
+  "exports": [
+    {
+      "name": "requireWorkshop",
+      "file": "services/share-worker/src/workshop-common.ts",
+      "line": 19,
+      "params": [
+        {
+          "name": "condition",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "code",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "status",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "asserts condition",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "hash",
+      "file": "services/share-worker/src/workshop-common.ts",
+      "line": 23,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "value is string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "validVersion",
+      "file": "services/share-worker/src/workshop-common.ts",
+      "line": 24,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "value is string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "kind",
+      "file": "services/share-worker/src/workshop-common.ts",
+      "line": 25,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "value is typeof KINDS[number]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "id",
+      "file": "services/share-worker/src/workshop-common.ts",
+      "line": 26,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "value is string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "text",
+      "file": "services/share-worker/src/workshop-common.ts",
+      "line": 30,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "cap",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "value is string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "whole",
+      "file": "services/share-worker/src/workshop-common.ts",
+      "line": 31,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "min",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "max",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "value is number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "finite",
+      "file": "services/share-worker/src/workshop-common.ts",
+      "line": 32,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "value is number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "validMeta",
+      "file": "services/share-worker/src/workshop-common.ts",
+      "line": 43,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "value is SubmissionMeta",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "metadata",
+      "file": "services/share-worker/src/workshop-common.ts",
+      "line": 57,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "SubmissionMeta",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "blobKey",
+      "file": "services/share-worker/src/workshop-common.ts",
+      "line": 65,
+      "params": [
+        {
+          "name": "sha",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "assetUrl",
+      "file": "services/share-worker/src/workshop-common.ts",
+      "line": 66,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "SubmissionMeta",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "previewKey",
+      "file": "services/share-worker/src/workshop-common.ts",
+      "line": 67,
+      "params": [
+        {
+          "name": "sha",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "previewUrl",
+      "file": "services/share-worker/src/workshop-common.ts",
+      "line": 68,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "SubmissionMeta",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "sha",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "previewDimensions",
+      "file": "services/share-worker/src/workshop-common.ts",
+      "line": 71,
+      "params": [
+        {
+          "name": "width",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "height",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "validPreview",
+      "file": "services/share-worker/src/workshop-common.ts",
+      "line": 74,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "meta",
+          "ts_type": "SubmissionMeta",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "value is PublicPreview",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "identity",
+      "file": "services/share-worker/src/workshop-common.ts",
+      "line": 79,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "{ kind: typeof KINDS[number]; id: string }",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "releaseId",
+      "file": "services/share-worker/src/workshop-common.ts",
+      "line": 80,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "{ kind: typeof KINDS[number]; id: string; version: string }",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "WorkshopError",
+      "file": "services/share-worker/src/workshop-common.ts",
+      "line": 16,
+      "reason": "class: Error subclass"
+    },
+    {
+      "name": "sha256",
+      "file": "services/share-worker/src/workshop-common.ts",
+      "line": 33,
+      "reason": "async WebCrypto subtle digest over Uint8Array"
+    }
+  ]
+}

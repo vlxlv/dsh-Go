@@ -29,6 +29,7 @@
 ## Wave 3: `services/share-worker` (TS/JS, `rust-anything`)
 - [x] `services/share-worker/src/ids.ts` (`start_here`, done — `share-worker-ids-rs`, gate passed 671/671)
 - [x] `services/share-worker/src/routes.ts` (done — `share-worker-routes-rs`, gate passed 525/525)
+- [x] `services/share-worker/src/workshop-common.ts` (done — `share-worker-common-rs`, gate passed 2293/2293)
 - [ ] `services/share-worker/src/workshop-archive.ts` (`start_here`, open)
 - [ ] `services/share-worker/src/workshop-preview.ts` (`start_here`, open)
 - [ ] `services/share-worker/src/workshop-png.ts` (`start_here`, deferred — `Uint8Array.buffer` / `DataView` binary boundary)
